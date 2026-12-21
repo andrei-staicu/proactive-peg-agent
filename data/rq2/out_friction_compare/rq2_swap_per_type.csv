@@ -1,0 +1,9 @@
+defect,A_detected,A_recall,B_detected,B_recall,monitor_detected,monitor_recall,A_diag,B_diag,monitor_diag
+friction/evident,0/6,0.0,3/6,0.5,3/6,0.5,,1.0,0.6667
+friction/subtle,0/7,0.0,3/7,0.4286,3/7,0.4286,,0.6667,0.6667
+penetration/evident,3/3,1.0,3/3,1.0,3/3,1.0,1.0,0.6667,1.0
+penetration/subtle,7/11,0.6364,8/11,0.7273,10/11,0.9091,1.0,0.875,1.0
+solver/evident,12/12,1.0,12/12,1.0,12/12,1.0,0.0,0.0,0.0
+solver/subtle,4/4,1.0,4/4,1.0,4/4,1.0,0.0,0.0,0.0
+whitney_label/evident,7/10,0.7,5/10,0.5,8/10,0.8,1.0,1.0,1.0
+whitney_label/subtle,7/7,1.0,6/7,0.8571,5/7,0.7143,1.0,0.6667,1.0

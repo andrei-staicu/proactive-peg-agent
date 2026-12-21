@@ -1,0 +1,94 @@
+{
+  "n_campaigns": 8,
+  "episodes": {
+    "n": 30,
+    "majority_recall": {
+      "A": 0.6667,
+      "B": 0.4333
+    },
+    "unanimous_fraction": {
+      "A": 0.7,
+      "B": 1.0
+    },
+    "monitor_recall": 0.8333,
+    "union_with_monitor": {
+      "A": 0.8667,
+      "B": 0.8333,
+      "A_or_B_or_monitor": 0.8667
+    },
+    "majority_both_models": 12,
+    "majority_only_A": 8,
+    "majority_only_B": 1,
+    "majority_neither": 9,
+    "missed_by_all_three": [
+      "defect_c2_monitor#2 friction/subtle",
+      "defect_c2_monitor#4 friction/subtle",
+      "defect_c3_monitor#3 whitney_label/evident",
+      "defect_c6_monitor#2 friction/evident"
+    ]
+  },
+  "models": {
+    "A": {
+      "model": "claude-haiku-5-5",
+      "backend": "anthropic",
+      "valid_tool_call_rate": 0.9961,
+      "agent_steps_lost_pct": 0.0,
+      "complete_runs": 48,
+      "agent_runs": 48,
+      "latency_median_runs": 3.0,
+      "latency_paired_diff_vs_monitor_median": 0.0,
+      "false_alarm_types": {
+        "excessive_penetration": 24,
+        "other": 2,
+        "physics_inconsistency": 102,
+        "friction_mismatch": 6
+      },
+      "api_usd": 2.1371,
+      "run_minutes_median": 3.5
+    },
+    "B": {
+      "model": "muse-spark-1.3",
+      "backend": "meta",
+      "valid_tool_call_rate": 0.9723,
+      "agent_steps_lost_pct": 0.0,
+      "complete_runs": 8,
+      "agent_runs": 8,
+      "latency_median_runs": 7.0,
+      "latency_paired_diff_vs_monitor_median": 0.0,
+      "false_alarm_types": {
+        "physics_inconsistency": 12,
+        "excessive_penetration": 1
+      },
+      "api_usd": 4.131,
+      "run_minutes_median": 11.0
+    }
+  },
+  "monitor_check_A_vs_B": {
+    "notifications": [
+      76,
+      76
+    ],
+    "matched": [
+      36,
+      36
+    ],
+    "false_alarms": [
+      40,
+      40
+    ],
+    "detected": [
+      25,
+      25
+    ],
+    "duplicates": [
+      11,
+      11
+    ]
+  },
+  "bootstrap": {
+    "seed": 20261218,
+    "resamples": 10000,
+    "unit": "campaign",
+    "paired": true
+  }
+}

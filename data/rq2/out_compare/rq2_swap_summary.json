@@ -1,0 +1,96 @@
+{
+  "episodes": {
+    "n": 60,
+    "majority_recall": {
+      "A": 0.6167,
+      "B": 0.6667
+    },
+    "unanimous_fraction": {
+      "A": 0.4667,
+      "B": 0.7833
+    },
+    "monitor_recall": 0.8,
+    "union_with_monitor": {
+      "A": 0.8833,
+      "B": 0.85,
+      "A_or_B_or_monitor": 0.8833
+    },
+    "majority_both_models": 32,
+    "majority_only_A": 5,
+    "majority_only_B": 8,
+    "majority_neither": 15,
+    "missed_by_all_three": [
+      "defect_c10_monitor#2 friction/subtle",
+      "defect_c11_monitor#2 friction/evident",
+      "defect_c12_monitor#2 friction/subtle",
+      "defect_c2_monitor#2 friction/subtle",
+      "defect_c2_monitor#4 friction/subtle",
+      "defect_c3_monitor#3 whitney_label/evident",
+      "defect_c6_monitor#2 friction/evident"
+    ]
+  },
+  "models": {
+    "A": {
+      "model": "qwen3.5:9b-q4_K_M",
+      "backend": "ollama",
+      "valid_tool_call_rate": 0.9914,
+      "agent_steps_lost_pct": 0.58,
+      "complete_runs": 48,
+      "agent_runs": 48,
+      "latency_median_runs": 3.0,
+      "latency_paired_diff_vs_monitor_median": 0.0,
+      "false_alarm_types": {
+        "physics_inconsistency": 471,
+        "excessive_penetration": 2
+      },
+      "api_usd": null,
+      "run_minutes_median": null
+    },
+    "B": {
+      "model": "claude-haiku-5-5",
+      "backend": "anthropic",
+      "valid_tool_call_rate": 0.9961,
+      "agent_steps_lost_pct": 0.0,
+      "complete_runs": 48,
+      "agent_runs": 48,
+      "latency_median_runs": 3.0,
+      "latency_paired_diff_vs_monitor_median": 0.0,
+      "false_alarm_types": {
+        "excessive_penetration": 24,
+        "other": 2,
+        "physics_inconsistency": 102,
+        "friction_mismatch": 6
+      },
+      "api_usd": 2.1371,
+      "run_minutes_median": 3.5
+    }
+  },
+  "monitor_check_A_vs_B": {
+    "notifications": [
+      139,
+      135
+    ],
+    "matched": [
+      74,
+      70
+    ],
+    "false_alarms": [
+      65,
+      65
+    ],
+    "detected": [
+      48,
+      48
+    ],
+    "duplicates": [
+      26,
+      22
+    ]
+  },
+  "bootstrap": {
+    "seed": 20261218,
+    "resamples": 10000,
+    "unit": "campaign",
+    "paired": true
+  }
+}

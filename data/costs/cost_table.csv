@@ -1,0 +1,7 @@
+arm,source,runs,steps,requests_per_run,prompt_tokens_per_run,cached_share,output_tokens_per_run,tokens_per_step,usd_total,usd_per_run,wall_min_per_run_median,detections,usd_per_detection,true_notifications,usd_per_true_notification
+qwen3.5:9b,runs:runs_rq2 (home PC),48,1200,143.7,1305589.0,0.8,51446.0,54281.0,0.0,0.0,27.9,109,0.0,143,0.0
+Haiku 5.5,summary:out_haiku,48,1200,59.7,376569.0,0.53,40434.0,16680.0,2.14,0.045,3.5,109,0.02,142,0.015
+"Haiku, no whitney_check",summary:out_ablation,48,1200,39.4,213474.0,0.34,27841.0,9653.0,1.55,0.032,2.6,118,0.013,142,0.011
+"Muse, all tools",runs:runs_rq2_muse (Mac),8,200,80.0,427234.0,0.45,45556.0,18912.0,4.13,0.516,11.0,13,0.318,14,0.295
+"Muse, no whitney_check",runs:runs_rq2_muse_nowhitney (Mac),8,200,72.6,405866.0,0.38,30083.0,17438.0,3.72,0.465,9.5,17,0.219,18,0.206
+"Haiku, no whitney_check + friction_check",runs:runs_rq2_friction (Mac),16,400,45.2,309897.0,0.38,29775.0,13587.0,0.64,0.04,5.6,44,0.015,56,0.011

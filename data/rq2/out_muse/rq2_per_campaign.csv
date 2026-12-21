@@ -1,0 +1,17 @@
+campaign,kind,arm,run,n_sims,notifications,matched,false_alarms,duplicates,episodes,detected,diag_correct,precision,recall,fa_per_100
+clean_c31_monitor,clean,agent,0,200,0,0,0,0,0,0,0,,,0.0
+clean_c31_monitor,clean,rule_monitor,all,200,3,0,3,0,0,0,0,0.0,,1.5
+clean_c32_monitor,clean,agent,0,200,0,0,0,0,0,0,0,,,0.0
+clean_c32_monitor,clean,rule_monitor,all,200,5,0,5,0,0,0,0,0.0,,2.5
+defect_c1_monitor,defect,agent,0,200,1,1,0,0,5,1,0,1.0,0.2,0.0
+defect_c1_monitor,defect,rule_monitor,all,200,7,5,2,1,5,4,2,0.7143,0.8,1.0
+defect_c2_monitor,defect,agent,0,200,6,1,5,0,5,1,0,0.1667,0.2,2.5
+defect_c2_monitor,defect,rule_monitor,all,200,11,5,6,2,5,3,2,0.4545,0.6,3.0
+defect_c3_monitor,defect,agent,0,200,4,4,0,1,5,3,1,1.0,0.6,0.0
+defect_c3_monitor,defect,rule_monitor,all,200,12,6,6,2,5,4,2,0.5,0.8,3.0
+defect_c4_monitor,defect,agent,0,200,1,1,0,0,5,1,0,1.0,0.2,0.0
+defect_c4_monitor,defect,rule_monitor,all,200,14,7,7,2,5,5,4,0.5,1.0,3.5
+defect_c5_monitor,defect,agent,0,200,10,4,6,0,5,4,0,0.4,0.8,3.0
+defect_c5_monitor,defect,rule_monitor,all,200,11,7,4,2,5,5,3,0.6364,1.0,2.0
+defect_c6_monitor,defect,agent,0,200,5,3,2,0,5,3,0,0.6,0.6,1.0
+defect_c6_monitor,defect,rule_monitor,all,200,13,6,7,2,5,4,2,0.4615,0.8,3.5

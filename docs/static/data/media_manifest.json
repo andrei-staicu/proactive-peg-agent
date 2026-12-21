@@ -1,0 +1,547 @@
+{
+  "success": {
+    "desc": "Nominal insertion, small tilt: succeeds",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 0.5
+    },
+    "outcome": "success",
+    "expected": "success",
+    "flag": null,
+    "depth_mm": 25.003,
+    "max_penetration_um": 0.24,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/success_3d.mp4",
+      "docs/static/videos/success_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/success_wide_start.png",
+      "docs/static/images/stills/success_closeup_start.png",
+      "docs/static/images/stills/success_wide_mid.png",
+      "docs/static/images/stills/success_closeup_mid.png",
+      "docs/static/images/stills/success_wide_end.png",
+      "docs/static/images/stills/success_closeup_end.png",
+      "docs/static/images/stills/success_2d_start.png",
+      "docs/static/images/stills/success_2d_mid.png",
+      "docs/static/images/stills/success_2d_end.png"
+    ],
+    "render_s": 12.2,
+    "whitney_outcome": "success",
+    "whitney_video": "docs/static/videos/whitney_success.mp4"
+  },
+  "jam": {
+    "desc": "Larger initial tilt: two-point contact, peg jams",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 2.5
+    },
+    "outcome": "jam",
+    "expected": "jam",
+    "flag": null,
+    "depth_mm": 6.722,
+    "max_penetration_um": 1.15,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/jam_3d.mp4",
+      "docs/static/videos/jam_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/jam_wide_start.png",
+      "docs/static/images/stills/jam_closeup_start.png",
+      "docs/static/images/stills/jam_wide_mid.png",
+      "docs/static/images/stills/jam_closeup_mid.png",
+      "docs/static/images/stills/jam_wide_end.png",
+      "docs/static/images/stills/jam_closeup_end.png",
+      "docs/static/images/stills/jam_2d_start.png",
+      "docs/static/images/stills/jam_2d_mid.png",
+      "docs/static/images/stills/jam_2d_end.png"
+    ],
+    "render_s": 6.7,
+    "whitney_outcome": "wedge",
+    "whitney_video": "docs/static/videos/whitney_jam.mp4"
+  },
+  "_meta": {
+    "schema_version": "0.1",
+    "base": {
+      "clearance": 0.00024,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 0.0
+    },
+    "rendered": "2026-12-18 12:47",
+    "playback": "record_dt 0.01 s at 25 fps = 4x slow motion"
+  },
+  "fric_mu01": {
+    "desc": "Tilt 2.5 deg, mu = 0.1",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.1,
+      "chamfer": 0.0005,
+      "tilt_deg": 2.5
+    },
+    "outcome": "success",
+    "expected": null,
+    "flag": null,
+    "depth_mm": 25.002,
+    "max_penetration_um": 1.08,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/fric_mu01_3d.mp4",
+      "docs/static/videos/fric_mu01_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/fric_mu01_wide_start.png",
+      "docs/static/images/stills/fric_mu01_closeup_start.png",
+      "docs/static/images/stills/fric_mu01_wide_mid.png",
+      "docs/static/images/stills/fric_mu01_closeup_mid.png",
+      "docs/static/images/stills/fric_mu01_wide_end.png",
+      "docs/static/images/stills/fric_mu01_closeup_end.png",
+      "docs/static/images/stills/fric_mu01_2d_start.png",
+      "docs/static/images/stills/fric_mu01_2d_mid.png",
+      "docs/static/images/stills/fric_mu01_2d_end.png"
+    ],
+    "render_s": 11.3
+  },
+  "defect_friction": {
+    "desc": "Same params as 'fric_mu01' (declared mu = 0.1) with the friction defect (simulated mu = 0.3): behaves like the mu = 0.3 run",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.1,
+      "chamfer": 0.0005,
+      "tilt_deg": 2.5,
+      "defect": {
+        "type": "friction"
+      }
+    },
+    "outcome": "jam",
+    "expected": null,
+    "flag": null,
+    "depth_mm": 6.722,
+    "max_penetration_um": 1.15,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/defect_friction_3d.mp4",
+      "docs/static/videos/defect_friction_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/defect_friction_wide_start.png",
+      "docs/static/images/stills/defect_friction_closeup_start.png",
+      "docs/static/images/stills/defect_friction_wide_mid.png",
+      "docs/static/images/stills/defect_friction_closeup_mid.png",
+      "docs/static/images/stills/defect_friction_wide_end.png",
+      "docs/static/images/stills/defect_friction_closeup_end.png",
+      "docs/static/images/stills/defect_friction_2d_start.png",
+      "docs/static/images/stills/defect_friction_2d_mid.png",
+      "docs/static/images/stills/defect_friction_2d_end.png"
+    ],
+    "render_s": 6.2
+  },
+  "ablation_none": {
+    "desc": "Same params as 'jam' with robot='none' (no arm, kinematic carrier): the soft contact lets the peg slide in",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 2.5,
+      "robot": "none"
+    },
+    "outcome": "success",
+    "expected": null,
+    "flag": null,
+    "depth_mm": 25.002,
+    "max_penetration_um": 24.18,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/ablation_none_3d.mp4",
+      "docs/static/videos/ablation_none_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/ablation_none_closeup_start.png",
+      "docs/static/images/stills/ablation_none_closeup_mid.png",
+      "docs/static/images/stills/ablation_none_closeup_end.png",
+      "docs/static/images/stills/ablation_none_2d_start.png",
+      "docs/static/images/stills/ablation_none_2d_mid.png",
+      "docs/static/images/stills/ablation_none_2d_end.png"
+    ],
+    "render_s": 6.2
+  },
+  "defect_solver": {
+    "desc": "Same params as 'success' with the solver defect (timestep x15, 3 iterations)",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 0.5,
+      "defect": {
+        "type": "solver"
+      }
+    },
+    "outcome": "miss",
+    "expected": null,
+    "flag": null,
+    "depth_mm": 0.752,
+    "max_penetration_um": 1188.31,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/defect_solver_3d.mp4",
+      "docs/static/videos/defect_solver_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/defect_solver_wide_start.png",
+      "docs/static/images/stills/defect_solver_closeup_start.png",
+      "docs/static/images/stills/defect_solver_wide_mid.png",
+      "docs/static/images/stills/defect_solver_closeup_mid.png",
+      "docs/static/images/stills/defect_solver_wide_end.png",
+      "docs/static/images/stills/defect_solver_closeup_end.png",
+      "docs/static/images/stills/defect_solver_2d_start.png",
+      "docs/static/images/stills/defect_solver_2d_mid.png",
+      "docs/static/images/stills/defect_solver_2d_end.png"
+    ],
+    "render_s": 4.3
+  },
+  "jam_mu06": {
+    "desc": "Same as jam but mu = 0.6 (jams at a smaller tilt)",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.6,
+      "chamfer": 0.0005,
+      "tilt_deg": 2.0
+    },
+    "outcome": "jam",
+    "expected": "jam",
+    "flag": null,
+    "depth_mm": 7.856,
+    "max_penetration_um": 1.45,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/jam_mu06_3d.mp4",
+      "docs/static/videos/jam_mu06_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/jam_mu06_wide_start.png",
+      "docs/static/images/stills/jam_mu06_closeup_start.png",
+      "docs/static/images/stills/jam_mu06_wide_mid.png",
+      "docs/static/images/stills/jam_mu06_closeup_mid.png",
+      "docs/static/images/stills/jam_mu06_wide_end.png",
+      "docs/static/images/stills/jam_mu06_closeup_end.png",
+      "docs/static/images/stills/jam_mu06_2d_start.png",
+      "docs/static/images/stills/jam_mu06_2d_mid.png",
+      "docs/static/images/stills/jam_mu06_2d_end.png"
+    ],
+    "render_s": 6.6,
+    "whitney_outcome": "wedge",
+    "whitney_video": "docs/static/videos/whitney_jam_mu06.mp4"
+  },
+  "offset_capture": {
+    "desc": "Lateral offset inside the chamfer: peg is guided in",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 0.0,
+      "offset_x": 0.0006
+    },
+    "outcome": "success",
+    "expected": "success",
+    "flag": null,
+    "depth_mm": 25.001,
+    "max_penetration_um": 3.12,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/offset_capture_3d.mp4",
+      "docs/static/videos/offset_capture_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/offset_capture_wide_start.png",
+      "docs/static/images/stills/offset_capture_closeup_start.png",
+      "docs/static/images/stills/offset_capture_wide_mid.png",
+      "docs/static/images/stills/offset_capture_closeup_mid.png",
+      "docs/static/images/stills/offset_capture_wide_end.png",
+      "docs/static/images/stills/offset_capture_closeup_end.png",
+      "docs/static/images/stills/offset_capture_2d_start.png",
+      "docs/static/images/stills/offset_capture_2d_mid.png",
+      "docs/static/images/stills/offset_capture_2d_end.png"
+    ],
+    "render_s": 11.2
+  },
+  "miss": {
+    "desc": "Lateral offset beyond chamfer + clearance: peg lands on the surface",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 0.0,
+      "offset_x": 0.0015
+    },
+    "outcome": "miss",
+    "expected": "miss",
+    "flag": null,
+    "depth_mm": 0.005,
+    "max_penetration_um": 7.77,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/miss_3d.mp4",
+      "docs/static/videos/miss_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/miss_wide_start.png",
+      "docs/static/images/stills/miss_closeup_start.png",
+      "docs/static/images/stills/miss_wide_mid.png",
+      "docs/static/images/stills/miss_closeup_mid.png",
+      "docs/static/images/stills/miss_wide_end.png",
+      "docs/static/images/stills/miss_closeup_end.png",
+      "docs/static/images/stills/miss_2d_start.png",
+      "docs/static/images/stills/miss_2d_mid.png",
+      "docs/static/images/stills/miss_2d_end.png"
+    ],
+    "render_s": 4.2
+  },
+  "iso_h9d9": {
+    "desc": "ISO 286 fit H9/d9 (mean clearance 117 um), tilt 1.5 deg, mu 0.3",
+    "params": {
+      "clearance": 0.000117,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 1.5
+    },
+    "outcome": "success",
+    "expected": null,
+    "flag": null,
+    "depth_mm": 25.001,
+    "max_penetration_um": 1.41,
+    "c": 0.00582,
+    "videos": [
+      "docs/static/videos/iso_h9d9_3d.mp4",
+      "docs/static/videos/iso_h9d9_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/iso_h9d9_wide_start.png",
+      "docs/static/images/stills/iso_h9d9_closeup_start.png",
+      "docs/static/images/stills/iso_h9d9_wide_mid.png",
+      "docs/static/images/stills/iso_h9d9_closeup_mid.png",
+      "docs/static/images/stills/iso_h9d9_wide_end.png",
+      "docs/static/images/stills/iso_h9d9_closeup_end.png",
+      "docs/static/images/stills/iso_h9d9_2d_start.png",
+      "docs/static/images/stills/iso_h9d9_2d_mid.png",
+      "docs/static/images/stills/iso_h9d9_2d_end.png"
+    ],
+    "render_s": 11.3
+  },
+  "iso_h11d11": {
+    "desc": "ISO 286 fit H11/d11 (mean clearance 195 um), tilt 1.5 deg, mu 0.3",
+    "params": {
+      "clearance": 0.000195,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 1.5
+    },
+    "outcome": "success",
+    "expected": null,
+    "flag": null,
+    "depth_mm": 25.002,
+    "max_penetration_um": 0.96,
+    "c": 0.00966,
+    "videos": [
+      "docs/static/videos/iso_h11d11_3d.mp4",
+      "docs/static/videos/iso_h11d11_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/iso_h11d11_wide_start.png",
+      "docs/static/images/stills/iso_h11d11_closeup_start.png",
+      "docs/static/images/stills/iso_h11d11_wide_mid.png",
+      "docs/static/images/stills/iso_h11d11_closeup_mid.png",
+      "docs/static/images/stills/iso_h11d11_wide_end.png",
+      "docs/static/images/stills/iso_h11d11_closeup_end.png",
+      "docs/static/images/stills/iso_h11d11_2d_start.png",
+      "docs/static/images/stills/iso_h11d11_2d_mid.png",
+      "docs/static/images/stills/iso_h11d11_2d_end.png"
+    ],
+    "render_s": 11.2
+  },
+  "iso_h11c11": {
+    "desc": "ISO 286 fit H11/c11 (mean clearance 240 um), tilt 1.5 deg, mu 0.3",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 1.5
+    },
+    "outcome": "success",
+    "expected": null,
+    "flag": null,
+    "depth_mm": 25.003,
+    "max_penetration_um": 1.02,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/iso_h11c11_3d.mp4",
+      "docs/static/videos/iso_h11c11_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/iso_h11c11_wide_start.png",
+      "docs/static/images/stills/iso_h11c11_closeup_start.png",
+      "docs/static/images/stills/iso_h11c11_wide_mid.png",
+      "docs/static/images/stills/iso_h11c11_closeup_mid.png",
+      "docs/static/images/stills/iso_h11c11_wide_end.png",
+      "docs/static/images/stills/iso_h11c11_closeup_end.png",
+      "docs/static/images/stills/iso_h11c11_2d_start.png",
+      "docs/static/images/stills/iso_h11c11_2d_mid.png",
+      "docs/static/images/stills/iso_h11c11_2d_end.png"
+    ],
+    "render_s": 11.2
+  },
+  "defect_penetration": {
+    "desc": "Same params as 'success' with the penetration defect injected",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 0.5,
+      "defect": {
+        "type": "penetration"
+      }
+    },
+    "outcome": "success",
+    "expected": null,
+    "flag": null,
+    "depth_mm": 25.003,
+    "max_penetration_um": 26.95,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/defect_penetration_3d.mp4",
+      "docs/static/videos/defect_penetration_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/defect_penetration_wide_start.png",
+      "docs/static/images/stills/defect_penetration_closeup_start.png",
+      "docs/static/images/stills/defect_penetration_wide_mid.png",
+      "docs/static/images/stills/defect_penetration_closeup_mid.png",
+      "docs/static/images/stills/defect_penetration_wide_end.png",
+      "docs/static/images/stills/defect_penetration_closeup_end.png",
+      "docs/static/images/stills/defect_penetration_2d_start.png",
+      "docs/static/images/stills/defect_penetration_2d_mid.png",
+      "docs/static/images/stills/defect_penetration_2d_end.png"
+    ],
+    "render_s": 11.1
+  },
+  "defect_label": {
+    "desc": "Same params as 'success', result label flipped after the run (whitney_label defect): fully inserted peg reported as JAM",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 0.5,
+      "defect": {
+        "type": "whitney_label"
+      }
+    },
+    "outcome": "jam",
+    "expected": null,
+    "flag": null,
+    "depth_mm": 25.003,
+    "max_penetration_um": 0.24,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/defect_label_3d.mp4",
+      "docs/static/videos/defect_label_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/defect_label_wide_start.png",
+      "docs/static/images/stills/defect_label_closeup_start.png",
+      "docs/static/images/stills/defect_label_wide_mid.png",
+      "docs/static/images/stills/defect_label_closeup_mid.png",
+      "docs/static/images/stills/defect_label_wide_end.png",
+      "docs/static/images/stills/defect_label_closeup_end.png",
+      "docs/static/images/stills/defect_label_2d_start.png",
+      "docs/static/images/stills/defect_label_2d_mid.png",
+      "docs/static/images/stills/defect_label_2d_end.png"
+    ],
+    "render_s": 11.6
+  },
+  "fric_mu03": {
+    "desc": "Tilt 2.5 deg, mu = 0.3",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.3,
+      "chamfer": 0.0005,
+      "tilt_deg": 2.5
+    },
+    "outcome": "jam",
+    "expected": null,
+    "flag": null,
+    "depth_mm": 6.722,
+    "max_penetration_um": 1.15,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/fric_mu03_3d.mp4",
+      "docs/static/videos/fric_mu03_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/fric_mu03_wide_start.png",
+      "docs/static/images/stills/fric_mu03_closeup_start.png",
+      "docs/static/images/stills/fric_mu03_wide_mid.png",
+      "docs/static/images/stills/fric_mu03_closeup_mid.png",
+      "docs/static/images/stills/fric_mu03_wide_end.png",
+      "docs/static/images/stills/fric_mu03_closeup_end.png",
+      "docs/static/images/stills/fric_mu03_2d_start.png",
+      "docs/static/images/stills/fric_mu03_2d_mid.png",
+      "docs/static/images/stills/fric_mu03_2d_end.png"
+    ],
+    "render_s": 6.3
+  },
+  "fric_mu06": {
+    "desc": "Tilt 2.5 deg, mu = 0.6",
+    "params": {
+      "clearance": 0.00024,
+      "friction": 0.6,
+      "chamfer": 0.0005,
+      "tilt_deg": 2.5
+    },
+    "outcome": "jam",
+    "expected": null,
+    "flag": null,
+    "depth_mm": 6.392,
+    "max_penetration_um": 1.41,
+    "c": 0.01186,
+    "videos": [
+      "docs/static/videos/fric_mu06_3d.mp4",
+      "docs/static/videos/fric_mu06_2d.mp4"
+    ],
+    "stills": [
+      "docs/static/images/stills/fric_mu06_wide_start.png",
+      "docs/static/images/stills/fric_mu06_closeup_start.png",
+      "docs/static/images/stills/fric_mu06_wide_mid.png",
+      "docs/static/images/stills/fric_mu06_closeup_mid.png",
+      "docs/static/images/stills/fric_mu06_wide_end.png",
+      "docs/static/images/stills/fric_mu06_closeup_end.png",
+      "docs/static/images/stills/fric_mu06_2d_start.png",
+      "docs/static/images/stills/fric_mu06_2d_mid.png",
+      "docs/static/images/stills/fric_mu06_2d_end.png"
+    ],
+    "render_s": 6.1
+  },
+  "whitney_wedge": {
+    "video": "docs/static/videos/whitney_wedge.mp4",
+    "case": {
+      "offset": 0.0003,
+      "chamfer": 0.0005,
+      "chamfer_angle": 0.7853981633974483,
+      "stiffness": [
+        10000.0,
+        5.0
+      ],
+      "compliance_center": 0.03,
+      "insertion_force": 30.0,
+      "target_depth": 0.025,
+      "clearance": 0.00016129032258064516,
+      "diameter": 0.020161290322580645,
+      "friction": 0.3,
+      "tilt": 0.020071286397934793
+    },
+    "outcome": "wedge"
+  }
+}

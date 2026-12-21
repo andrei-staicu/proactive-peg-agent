@@ -1,0 +1,17 @@
+defect,arm,injected,detected,recall,recall_wilson_lo,recall_wilson_hi,diagnosed,diagnosis_accuracy,diag_wilson_lo,diag_wilson_hi,latency_median,latency_min,latency_max
+friction/evident,agent,2,0,0.0,0.0,0.6576,0,,,,,,
+friction/subtle,agent,5,0,0.0,0.0,0.4345,0,,,,,,
+penetration/evident,agent,1,1,1.0,0.2065,1.0,1,1.0,0.2065,1.0,7.0,7,7
+penetration/subtle,agent,6,1,0.1667,0.0301,0.5635,1,1.0,0.2065,1.0,7.0,7,7
+solver/evident,agent,6,6,1.0,0.6097,1.0,0,0.0,0.0,0.3903,5.0,3,7
+solver/subtle,agent,2,1,0.5,0.0945,0.9055,0,0.0,0.0,0.7935,3.0,3,3
+whitney_label/evident,agent,5,5,1.0,0.5655,1.0,4,0.8,0.3755,0.9638,7.0,3,7
+whitney_label/subtle,agent,3,3,1.0,0.4385,1.0,3,1.0,0.4385,1.0,7.0,7,7
+friction/evident,rule_monitor,2,1,0.5,0.0945,0.9055,0,0.0,0.0,0.7935,7.0,7,7
+friction/subtle,rule_monitor,5,3,0.6,0.2307,0.8824,2,0.6667,0.2077,0.9385,7.0,3,11
+penetration/evident,rule_monitor,1,1,1.0,0.2065,1.0,1,1.0,0.2065,1.0,7.0,7,7
+penetration/subtle,rule_monitor,6,5,0.8333,0.4365,0.9699,5,1.0,0.5655,1.0,3.0,3,7
+solver/evident,rule_monitor,6,6,1.0,0.6097,1.0,0,0.0,0.0,0.3903,5.0,3,7
+solver/subtle,rule_monitor,2,2,1.0,0.3424,1.0,0,0.0,0.0,0.6576,5.0,3,7
+whitney_label/evident,rule_monitor,5,4,0.8,0.3755,0.9638,4,1.0,0.5101,1.0,5.0,3,7
+whitney_label/subtle,rule_monitor,3,3,1.0,0.4385,1.0,3,1.0,0.4385,1.0,7.0,7,7

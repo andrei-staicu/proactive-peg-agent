@@ -1,0 +1,92 @@
+{
+  "n_campaigns": 8,
+  "episodes": {
+    "n": 30,
+    "majority_recall": {
+      "A": 0.6,
+      "B": 0.5667
+    },
+    "unanimous_fraction": {
+      "A": 0.8667,
+      "B": 1.0
+    },
+    "monitor_recall": 0.8333,
+    "union_with_monitor": {
+      "A": 0.8333,
+      "B": 0.8667,
+      "A_or_B_or_monitor": 0.8667
+    },
+    "majority_both_models": 15,
+    "majority_only_A": 3,
+    "majority_only_B": 2,
+    "majority_neither": 10,
+    "missed_by_all_three": [
+      "defect_c1_monitor#0 penetration/subtle",
+      "defect_c2_monitor#2 friction/subtle",
+      "defect_c2_monitor#4 friction/subtle",
+      "defect_c6_monitor#2 friction/evident"
+    ]
+  },
+  "models": {
+    "A": {
+      "model": "claude-haiku-5-5",
+      "backend": "anthropic",
+      "valid_tool_call_rate": 1.0,
+      "agent_steps_lost_pct": 0.0,
+      "complete_runs": 48,
+      "agent_runs": 48,
+      "latency_median_runs": 3.0,
+      "latency_paired_diff_vs_monitor_median": 0.0,
+      "false_alarm_types": {
+        "excessive_penetration": 14,
+        "physics_inconsistency": 14,
+        "other": 5
+      },
+      "api_usd": 1.5513,
+      "run_minutes_median": 2.6
+    },
+    "B": {
+      "model": "muse-spark-1.3",
+      "backend": "meta",
+      "valid_tool_call_rate": 1.0,
+      "agent_steps_lost_pct": 0.0,
+      "complete_runs": 8,
+      "agent_runs": 8,
+      "latency_median_runs": 7.0,
+      "latency_paired_diff_vs_monitor_median": 0.0,
+      "false_alarm_types": {
+        "excessive_penetration": 1
+      },
+      "api_usd": 3.7162,
+      "run_minutes_median": 9.5
+    }
+  },
+  "monitor_check_A_vs_B": {
+    "notifications": [
+      76,
+      76
+    ],
+    "matched": [
+      36,
+      36
+    ],
+    "false_alarms": [
+      40,
+      40
+    ],
+    "detected": [
+      25,
+      25
+    ],
+    "duplicates": [
+      11,
+      11
+    ]
+  },
+  "bootstrap": {
+    "seed": 20261218,
+    "resamples": 10000,
+    "unit": "campaign",
+    "paired": true
+  }
+}

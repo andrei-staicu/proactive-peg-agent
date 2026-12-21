@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peg-Agent: A Proactive AI Agent for Supervising Simulation Campaigns of Robotic Peg-in-Hole Assembly with ISO 286 Fits</title>
+  <meta name="description" content="A proactive AI agent that supervises a MuJoCo peg-in-hole simulation campaign with ISO 286 fits, chooses the next simulations and decides what to flag.">
+  <meta name="keywords" content="peg-in-hole, MuJoCo, ISO 286, tolerances, Whitney, jamming, wedging, AI agent, LLM, simulation campaign, robotic assembly">
+  <meta property="og:title" content="Peg-Agent">
+  <meta property="og:image" content="./static/images/og_image.png">
+  <link rel="icon" href="./static/images/icon.png">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="./static/css/style.css">
+</head>
+<body>
+
+<section class="hero is-fullheight video">
+  <div class="hero-video">
+    <video playsinline autoplay muted loop src="./static/videos/hero.mp4"></video>
+  </div>
+  <div class="overlay"></div>
+
+  <div class="hero-head is-hidden-mobile">
+    <header class="navbar">
+      <div class="container is-size-5">
+        <div class="navbar-menu">
+          <div class="navbar-end">
+            <a class="navbar-item px-4" href="#data"><span class="icon mr-1"><i class="fas fa-file-lines"></i></span><span>Paper</span></a>
+            <a class="navbar-item px-4" href="https://github.com/andrei-staicu/proactive-peg-agent/tree/main/data"><span class="icon mr-1"><i class="fas fa-database"></i></span><span>Data</span></a>
+            <a class="navbar-item px-4" href="#results"><span class="icon mr-1"><i class="fas fa-chart-bar"></i></span><span>Results</span></a>
+            <span class="navbar-item px-4">
+              <a href="https://github.com/andrei-staicu/proactive-peg-agent" class="button is-inverted is-large">
+                <span class="icon"><i class="fab fa-github"></i></span><span>GitHub</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="hero-body">
+    <div class="container has-text-centered">
+      <h1 class="title acronym hero-title">Peg-Agent</h1>
+      <h2 class="subtitle hero-subtitle">
+        A Proactive AI Agent for Supervising Simulation Campaigns<br>of Robotic Peg-in-Hole Assembly with ISO 286 Fits
+      </h2>
+      <p class="hero-venue">Manuscript for the U.P.B. Scientific Bulletin, Series C</p>    </div>
+  </div>
+</section>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container has-text-centered">
+      <h1 class="title is-2 publication-title">
+        <span class="acronym">Peg-Agent</span>: A Proactive AI Agent for Supervising Simulation Campaigns of Robotic Peg-in-Hole Assembly with ISO 286 Fits</h1>
+      <div class="is-size-4 publication-authors">
+        <span class="author-block"><a href="https://github.com/andrei-staicu">Andrei-Alexandru Staicu</a><sup>1</sup>,&nbsp;&nbsp;</span>
+        <span class="author-block">Vlad Gheorghiță<sup>1</sup>,&nbsp;&nbsp;</span>
+        <span class="author-block"><a href="https://github.com/AndyD01">Andy Dumitrescu</a><sup>1</sup></span>
+      </div>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block"><sup>1</sup>National University of Science and Technology POLITEHNICA Bucharest, Romania</span>
+      </div>
+      <div class="is-size-5 publication-authors mt-2">Manuscript for the U.P.B. Scientific Bulletin, Series C</div>
+
+      <div class="publication-links mt-4">
+        <span class="link-block"><a href="#data" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-file-lines"></i></span><span>Paper (manuscript)</span></a></span>
+        <span class="link-block"><a href="https://github.com/andrei-staicu/proactive-peg-agent/tree/main/data" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-database"></i></span><span>Data</span></a></span>
+        <span class="link-block"><a href="https://github.com/andrei-staicu/proactive-peg-agent/tree/main/figures" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-image"></i></span><span>Figures</span></a></span>
+        <span class="link-block"><a href="#data" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fab fa-github"></i></span><span>Code (on publication)</span></a></span>
+        <span class="link-block"><a href="#BibTeX" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-quote-right"></i></span><span>BibTeX</span></a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container section-wide">
+    <h2 class="title is-2">One Simulator, Every Fit, Friction and Failure</h2>
+    <p class="content is-medium has-text-centered">
+      Franka Panda with a passive <strong class="hl">RCC</strong> compliance device inserting a 20&nbsp;mm peg into an ISO&nbsp;286 hole, fully simulated in MuJoCo.
+    </p>
+    <p class="note">Successes, jams and misses across friction levels, lateral offsets and three ISO fits. All clips are 4× slow motion.</p>
+    <video class="clip b-neutral mt-4" autoplay muted loop playsinline controls preload="auto"
+           src="./static/videos/campaign_reel.mp4" data-ph-ratio="wide"
+           data-ph="V0 campaign_reel | Wide 3D views of 11 runs back to back: success, jam, friction sweep, offset capture, miss, ISO fits."></video>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container section-narrow">
+    <h2 class="title is-2">Every Outcome</h2>
+    <p class="note">Left tile: wide view. Right tile: close-up with the hole made transparent.</p>
+
+    <div class="columns is-centered mt-4">
+      <div class="column is-full">
+        <h3 class="clip-title"><span class="outcome outcome-success">Success</span></h3>
+        <video class="clip b-success" autoplay muted loop playsinline controls preload="auto"
+               src="./static/videos/success_3d.mp4" data-ph-ratio="wide"
+               data-ph="V1 success_3d | Nominal insertion with a small initial tilt. 3D, wide + close-up tiles."></video>
+        <p class="caption" data-shot="success"></p>
+      </div>
+    </div>
+    <div class="columns">
+      <div class="column is-half">
+        <h3 class="clip-title"><span class="outcome outcome-jam">Jam</span></h3>
+        <video class="clip b-fail" autoplay muted loop playsinline controls preload="auto"
+               src="./static/videos/jam_3d.mp4" data-ph-ratio="wide"
+               data-ph="V2 jam_3d | Larger initial tilt, two-point contact, axial force limit reached."></video>
+        <p class="caption" data-shot="jam"></p>
+      </div>
+      <div class="column is-half">
+        <h3 class="clip-title"><span class="outcome outcome-miss">Miss</span></h3>
+        <video class="clip b-fail" autoplay muted loop playsinline controls preload="auto"
+               src="./static/videos/miss_3d.mp4" data-ph-ratio="wide"
+               data-ph="V3 miss_3d | Lateral offset larger than chamfer + clearance: the peg lands on the surface."></video>
+        <p class="caption" data-shot="miss"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container section-wide">
+    <h2 class="title is-2">Friction Moves the Boundary</h2>
+    <p class="content has-text-centered">
+      Same 2.5° initial tilt and H11/c11 clearance, three friction coefficients. Higher friction shrinks the
+      tilt the peg can tolerate, as Whitney's wedging limit <i>c</i>/<i>μ</i> predicts.
+    </p>
+    <div class="columns mt-4">
+      <div class="column is-one-third">
+        <h3 class="clip-title">μ = 0.1</h3>
+        <video class="clip b-neutral" autoplay muted loop playsinline controls src="./static/videos/fric_mu01_3d.mp4" data-ph-ratio="wide"
+               data-ph="V12 fric_mu01_3d | Tilt 2.5°, μ 0.1."></video>
+        <p class="caption" data-shot="fric_mu01"></p>
+      </div>
+      <div class="column is-one-third">
+        <h3 class="clip-title">μ = 0.3</h3>
+        <video class="clip b-neutral" autoplay muted loop playsinline controls src="./static/videos/fric_mu03_3d.mp4" data-ph-ratio="wide"
+               data-ph="V13 fric_mu03_3d | Tilt 2.5°, μ 0.3."></video>
+        <p class="caption" data-shot="fric_mu03"></p>
+      </div>
+      <div class="column is-one-third">
+        <h3 class="clip-title">μ = 0.6</h3>
+        <video class="clip b-neutral" autoplay muted loop playsinline controls src="./static/videos/fric_mu06_3d.mp4" data-ph-ratio="wide"
+               data-ph="V14 fric_mu06_3d | Tilt 2.5°, μ 0.6."></video>
+        <p class="caption" data-shot="fric_mu06"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container section-narrow">
+    <h2 class="title is-2">Abstract</h2>
+    <div class="content has-text-justified">
+      <p>
+        Simulation campaigns let engineers explore assembly tolerances before hardware exists, but nobody reads every run
+        and contact simulators fail silently. We evaluate a <strong>proactive large language model (LLM) agent</strong> that supervises
+        a MuJoCo campaign of robotic peg-in-hole insertion and decides unprompted which findings deserve a human's attention.
+        A Franka Panda arm with a passive remote centre compliance inserts a chamfered 20&nbsp;mm peg with clearances of
+        40-400&nbsp;µm at friction coefficients of 0.1, 0.3 and 0.6. A sensitivity study first bounds the credible domain:
+        the tilt limit is insensitive to contact parameters from 169&nbsp;µm (relative clearance 8.4&nbsp;×&nbsp;10<sup>−3</sup>)
+        and agrees with Whitney's quasi-static jamming theory with a bias of +0.16° to +0.38°. Into 16 sealed test campaigns
+        we then inject four defect classes and compare the agent's notifications with a fixed-rule monitor over three repeated runs.
+        With a small local model the agent is worse than the monitor on every metric (precision 0.29 vs 0.61). A larger model
+        (Claude Haiku 5.5) raises precision to the monitor's level, and removing the theory tool, whose near-boundary predictions
+        caused most false alarms, lifts precision to 0.88 with 0.28 false alarms per 100 simulations, both better than the monitor.
+        Recall stays below the monitor (0.66 vs 0.80) for every model, and no agent ever diagnoses a friction defect, a defect
+        that leaves almost no trace in its observations. Combined with the monitor, the agent raises recall to 0.83-0.88.
+        In boundary search, Bayesian optimization has the lowest error per simulation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" id="results">
+  <div class="container section-narrow">
+    <div class="columns is-multiline has-text-centered keynums">
+      <div class="column is-3"><p class="kn">169&nbsp;µm</p><p class="kl">credibility threshold<br>(c* = 8.4×10<sup>−3</sup>)</p></div>
+      <div class="column is-3"><p class="kn">+0.16°…+0.38°</p><p class="kl">bias vs Whitney<br>(CCC 0.77-0.86)</p></div>
+      <div class="column is-3"><p class="kn">0.88 <span class="kvs">vs 0.61</span></p><p class="kl">precision, agent (Haiku, no theory tool)<br>vs rule monitor</p></div>
+      <div class="column is-3"><p class="kn">0.83-0.88</p><p class="kl">recall, agent + monitor<br>(monitor alone 0.80)</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <h2 class="title is-2">Method</h2>
+    <div class="has-text-centered">
+      <img class="figure" style="max-width: 1100px; margin: 0 auto;" src="./static/diagrams/method_overview.png"
+           data-ph-ratio="diagram"
+           data-ph="D1 method_overview | Top (peach): simulation campaign, Panda + RCC in MuJoCo, results. Bottom (gray): proactive agent, tools, notifications. Dashed line labelled Supervise.">
+    </div>
+    <p class="note section-narrow">
+      Top: each campaign runs 200 simulations from a fixed plan (clearance 40-400&nbsp;µm, μ&nbsp;∈&nbsp;{0.1,&nbsp;0.3,&nbsp;0.6}, tilt 0-3°,
+      offset ±0.3&nbsp;mm) with the arm in the physics loop; defects are injected as episodes of consecutive runs. Bottom: after every batch of
+      eight runs the agent sees only a whitelisted view of the results, may call up to 12 tools (query results, read solver logs, query Whitney's model)
+      and decides whether to emit a notification with severity, type, runs, evidence and confidence. A rule monitor sees the same data; both are scored
+      against the hidden ground truth.
+    </p>
+  </div>
+</section>
+
+<div><hr class="section-rule"></div>
+
+<section class="section">
+  <div class="container section-narrow">
+    <h2 class="title is-2">Simulation Setup</h2>
+    <p class="lead">
+      The Panda is torque-controlled with a stiff Cartesian impedance; between flange and hand a passive
+      remote centre compliance (RCC) device with five elastic joints gives explicit lateral, rotational
+      and axial stiffness and an explicit compliance centre <i>L</i><sub>g</sub>, the quantities Whitney's model is written in.
+      Defaults: k<sub>lat</sub>&nbsp;=&nbsp;10<sup>4</sup>&nbsp;N/m, k<sub>ax</sub>&nbsp;=&nbsp;2·10<sup>4</sup>&nbsp;N/m, k<sub>rot</sub>&nbsp;=&nbsp;5&nbsp;N·m/rad,
+      compliance centre 30&nbsp;mm above the tip, descent at 20&nbsp;mm/s, stop at 30&nbsp;N. Contact penetration stays near 1&nbsp;µm
+      (below 3.2&nbsp;µm in all 36,600 Panda runs of the outcome map), an order of magnitude below the smallest ISO clearance in the study.
+    </p>
+    <div class="columns is-vcentered">
+      <div class="column is-7">
+        <img class="figure" src="./static/diagrams/sim_setup.png" data-ph-ratio="square"
+             data-ph="D2 sim_setup | Panda, RCC with springs k_lat, k_rot, compliance centre Lg, peg d, hole D, chamfer, tilt θ0, offset ε0, c = (D−d)/D.">
+      </div>
+      <div class="column is-5">
+        <img class="figure" src="./static/images/stills/success_closeup_mid.png" data-ph-ratio="square"
+             data-ph="S1 success_closeup_mid | Real close-up still from the success run (render_media.py).">
+        <p class="caption">Close-up render, hole walls at 30% opacity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div><hr class="section-rule"></div>
+
+<section class="section">
+  <div class="container section-narrow">
+    <h2 class="title is-2">ISO 286 Fits</h2>
+    <p class="lead">
+      Same tilt (1.5°) and friction (μ&nbsp;=&nbsp;0.3), three clearance fits at D&nbsp;=&nbsp;20&nbsp;mm.
+      Results are reported in relative clearance <i>c</i>&nbsp;=&nbsp;(D&nbsp;−&nbsp;d)/D.
+    </p>
+    <div class="columns">
+      <div class="column is-one-third">
+        <h3 class="clip-title">H9/d9</h3>
+        <video class="clip b-neutral" autoplay muted loop playsinline controls src="./static/videos/iso_h9d9_3d.mp4" data-ph-ratio="wide"
+               data-ph="V4 iso_h9d9_3d | H9/d9, mean clearance 117 µm, tilt 1.5°, μ 0.3."></video>
+        <p class="caption" data-shot="iso_h9d9"></p>
+      </div>
+      <div class="column is-one-third">
+        <h3 class="clip-title">H11/d11</h3>
+        <video class="clip b-neutral" autoplay muted loop playsinline controls src="./static/videos/iso_h11d11_3d.mp4" data-ph-ratio="wide"
+               data-ph="V5 iso_h11d11_3d | H11/d11, mean clearance 195 µm, tilt 1.5°, μ 0.3."></video>
+        <p class="caption" data-shot="iso_h11d11"></p>
+      </div>
+      <div class="column is-one-third">
+        <h3 class="clip-title">H11/c11</h3>
+        <video class="clip b-neutral" autoplay muted loop playsinline controls src="./static/videos/iso_h11c11_3d.mp4" data-ph-ratio="wide"
+               data-ph="V6 iso_h11c11_3d | H11/c11, mean clearance 240 µm, tilt 1.5°, μ 0.3."></video>
+        <p class="caption" data-shot="iso_h11c11"></p>
+      </div>
+    </div>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-hoverable">
+        <thead>
+          <tr><th>Fit</th><th>Hole / shaft deviations [µm]</th><th>Clearance [µm]</th><th>c [×10<sup>−3</sup>]</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>H9/d9</td><td>0, +52 / −65, −117</td><td>65-169</td><td>3.2-8.4</td><td>in scope, below c*</td></tr>
+          <tr><td>H11/d11</td><td>0, +130 / −65, −195</td><td>65-325</td><td>3.2-16.0</td><td>in scope, lower part below c*</td></tr>
+          <tr><td>H11/c11</td><td>0, +130 / −110, −240</td><td>110-370</td><td>5.5-18.2</td><td>in scope, lower part below c*</td></tr>
+          <tr><td>H8/e8</td><td>0, +33 / −40, −73</td><td>40-106</td><td>2.0-5.3</td><td>excluded (below the credible domain)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">ISO 286-2 limits at 20&nbsp;mm; c = (D − d)/D with D = d + clearance. Below c* the results carry a ±0.2° uncertainty band.</p>
+  </div>
+</section>
+
+<div><hr class="section-rule"></div>
+
+<section class="section">
+  <div class="container section-narrow">
+    <h2 class="title is-2">RQ1: When Can the Simulation Be Trusted?</h2>
+    <p class="lead">
+      The tilt limit θ* (largest successful initial tilt) is insensitive to the contact parameters (solref, solimp, time step)
+      from <strong>169&nbsp;µm</strong> (c*&nbsp;=&nbsp;8.4&nbsp;×&nbsp;10<sup>−3</sup>; 6,506 runs, 1,008 boundaries), under a criterion
+      fixed before the runs. Above it the simulated boundary agrees with Whitney's (1982) quasi-static theory, which predicts
+      chamfer crossing, one-point and two-point contact, then <span class="outcome outcome-jam">jam</span> (axial force outside the
+      jamming parallelogram) or <span class="outcome outcome-wedge">wedge</span> (two-point contact closer than μD to the mouth).
+    </p>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-hoverable">
+        <thead>
+          <tr><th>μ</th><th>Geometry set, n = 250</th><th>Compliance set, n = 380</th><th>Dense map, n = 99</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>all</td><td>+0.16 (+0.08, +0.24); 0.768</td><td>+0.23 (+0.18, +0.28); 0.864</td><td>+0.38 (+0.32, +0.44); 0.779</td></tr>
+          <tr><td>0.1</td><td>−0.69; 0.61</td><td>−0.37; 0.83</td><td>−0.02; 0.90</td></tr>
+          <tr><td>0.3</td><td>+0.31; 0.91</td><td>+0.27; 0.93</td><td>+0.40; 0.86</td></tr>
+          <tr><td>0.6</td><td>+0.64; 0.55</td><td>+0.57; 0.70</td><td>+0.58; 0.60</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Agreement of the simulated tilt limit with Whitney's model at F = 30 N: bias in degrees (95% CI); Lin's CCC.
+      The bias grows with friction, but within one friction level the simulated boundary follows Whitney's curve (Pearson r ≥ 0.99).
+      The force limit is a first-order parameter: bias −0.36°, +0.16°, +0.73°, +1.18° at 20, 30, 45, 60 N.</p>
+
+    <h3 class="clip-title mt-5">Jam: MuJoCo vs Whitney, same parameters</h3>
+    <div class="columns">
+      <div class="column is-half">
+        <video class="clip b-fail" autoplay muted loop playsinline controls src="./static/videos/jam_2d.mp4" data-ph-ratio="portrait"
+               data-ph="V7a jam_2d | MuJoCo x-z section of the jam run."></video>
+        <p class="caption" data-shot="jam">MuJoCo (x-z section)</p>
+      </div>
+      <div class="column is-half">
+        <video class="clip b-fail" autoplay muted loop playsinline controls src="./static/videos/whitney_jam.mp4"
+               data-ph="V7b whitney_jam | Whitney quasi-static model at the jam run's parameters (lateral scale exaggerated)."></video>
+        <p class="caption" data-whitney="jam">Whitney (quasi-static, lateral scale exaggerated)</p>
+      </div>
+    </div>
+
+    <h3 class="clip-title mt-5">Success: MuJoCo vs Whitney</h3>
+    <div class="columns">
+      <div class="column is-half">
+        <video class="clip b-success" autoplay muted loop playsinline controls src="./static/videos/success_2d.mp4" data-ph-ratio="portrait"
+               data-ph="V8a success_2d | MuJoCo x-z section of the success run."></video>
+        <p class="caption" data-shot="success">MuJoCo (x-z section)</p>
+      </div>
+      <div class="column is-half">
+        <video class="clip b-success" autoplay muted loop playsinline controls src="./static/videos/whitney_success.mp4"
+               data-ph="V8b whitney_success | Whitney at the success run's parameters."></video>
+        <p class="caption" data-whitney="success">Whitney (quasi-static)</p>
+      </div>
+    </div>
+
+    <div class="columns mt-5">
+      <div class="column is-half">
+        <h3 class="clip-title"><span class="outcome outcome-wedge">Wedge</span> (Whitney)</h3>
+        <video class="clip b-fail" autoplay muted loop playsinline controls src="./static/videos/whitney_wedge.mp4"
+               data-ph="V9 whitney_wedge | Whitney wedging case: two-point contact at l2 &lt; μD, friction cones overlap."></video>
+        <p class="caption">MuJoCo reports wedging as <span class="outcome outcome-jam">jam</span> (stop deeper than 1&nbsp;mm); the comparison uses the tilt limit, where jam and wedge coincide.</p>
+      </div>
+      <div class="column is-half">
+        <h3 class="clip-title">Jamming diagram</h3>
+        <img class="figure" src="./static/images/whitney_jamming_diagram.png"
+             data-ph="F1 whitney_jamming_diagram | Jamming parallelogram for μ = 0.1, 0.3, 0.6 (whitney/figures).">
+      </div>
+    </div>
+
+    <h3 class="clip-title mt-5">Lateral offset: chamfer capture vs miss</h3>
+    <div class="columns">
+      <div class="column is-half">
+        <video class="clip b-success" autoplay muted loop playsinline controls src="./static/videos/offset_capture_3d.mp4" data-ph-ratio="wide"
+               data-ph="V10 offset_capture_3d | Offset inside chamfer width + radial clearance: guided in."></video>
+        <p class="caption" data-shot="offset_capture"></p>
+      </div>
+      <div class="column is-half">
+        <video class="clip b-fail" autoplay muted loop playsinline controls src="./static/videos/miss_3d.mp4" data-ph-ratio="wide"
+               data-ph="V3 miss_3d | Offset beyond chamfer + clearance."></video>
+        <p class="caption" data-shot="miss"></p>
+      </div>
+    </div>
+
+    <h3 class="clip-title mt-5">Outcome maps over relative clearance and tilt</h3>
+    <div class="columns">
+      <div class="column is-half">
+        <img class="figure" src="./static/images/whitney_map.png"
+             data-ph="F2 whitney_map | Whitney prediction: success / jam / wedge / miss over c and tilt, one panel per μ.">
+        <p class="caption">Whitney prediction</p>
+      </div>
+      <div class="column is-half">
+        <img class="figure" src="./static/images/mujoco_map.png"
+             data-ph="F3 mujoco_map | Same axes from the MuJoCo campaign, Whitney boundary overlaid as a line.">
+        <p class="caption">MuJoCo with the Panda arm and RCC: success probability over 5 replicas
+          (36,600 runs; none of the 720 tilt sweeps is non-monotonic, the boundary moves by at most 0.05°), Whitney boundary dashed. The boundary is sharp and follows the shape of Whitney's curve
+          (Pearson r &ge; 0.99 per friction) with a friction-dependent offset.</p>
+      </div>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <img class="figure" src="./static/images/rq1_sensitivity.png"
+             data-ph="F4 rq1_sensitivity | Outcome / boundary vs solref, solimp, timestep; threshold clearance below which results are not trusted.">
+        <p class="caption">Contact-parameter sensitivity: largest successful tilt vs relative clearance, band =
+          spread over solref / solimp / timestep settings. With the arm the spread stays within the pre-set criterion
+          from 169&nbsp;µm (c&nbsp;=&nbsp;8.4&times;10<sup>&minus;3</sup>) upwards; without the arm the boundary is lost.</p>
+      </div>
+    </div>
+    <div class="columns is-centered">
+      <div class="column">
+        <img class="figure" src="./static/images/rq1_compliance.png"
+             data-ph="F5 rq1_compliance | MuJoCo vs Whitney over 36 RCC compliance settings.">
+        <p class="caption">MuJoCo vs Whitney over 36 RCC settings (lateral and rotational stiffness, compliance centre):
+          (a) boundary vs clearance, (b) Bland-Altman, bias +0.23&deg;, CCC 0.86 over 380 cases, (c) both models lower the
+          tilt limit as the compliance centre moves up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div><hr class="section-rule"></div>
+
+<section class="section">
+  <div class="container section-wide">
+    <h2 class="title is-2">Ablation: Arm in the Physics Loop</h2>
+    <p class="content has-text-centered section-narrow">
+      Same parameters as the jam run. With the Panda arm in the loop the contact stays stiff (penetration near 1&nbsp;µm)
+      and the peg jams. With a massless kinematic carrier instead of the arm the contact is too soft and the peg slides in,
+      against Whitney's prediction: without the arm all 7,320 map runs succeed up to 3°.
+    </p>
+    <div class="columns mt-4">
+      <div class="column is-half">
+        <h3 class="clip-title">Panda + RCC (ours)</h3>
+        <video class="clip b-fail" autoplay muted loop playsinline controls src="./static/videos/jam_3d.mp4" data-ph-ratio="wide"
+               data-ph="V2 jam_3d | Panda arm in the loop."></video>
+        <p class="caption" data-shot="jam"></p>
+      </div>
+      <div class="column is-half">
+        <h3 class="clip-title">w/o arm (kinematic carrier)</h3>
+        <video class="clip b-neutral" autoplay muted loop playsinline controls src="./static/videos/ablation_none_3d.mp4" data-ph-ratio="wide"
+               data-ph="V15 ablation_none_3d | Same parameters, robot='none'."></video>
+        <p class="caption" data-shot="ablation_none"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div><hr class="section-rule"></div>
+
+<section class="section">
+  <div class="container section-narrow">
+    <h2 class="title is-2">RQ2: Does the Agent Report the Right Problems?</h2>
+    <p class="lead">
+      We inject known defects into otherwise clean campaigns: softened contact (<code>penetration</code>),
+      a degraded solver (<code>solver</code>), wrong friction (<code>friction</code>) and a result label flipped after
+      the run (<code>whitney_label</code>). The agent and the rule monitor only see the public view of each result;
+      the ground truth is used for scoring only. The sealed test set has 12 defect and 4 clean campaigns of 200 simulations each,
+      60 defect episodes (13 friction, 14 penetration, 16 solver, 17 label flips), three agent runs per campaign; prompt, rules,
+      thresholds and analysis were fixed before the runs.
+    </p>
+  </div>
+  <div class="container section-wide">
+    <h3 class="clip-title mt-5">Same run, four ways to go wrong</h3>
+    <div class="columns is-mobile is-multiline">
+      <div class="column is-half-mobile is-one-quarter-tablet">
+        <h3 class="clip-title is-size-6">Clean</h3>
+        <video class="clip b-success" autoplay muted loop playsinline controls src="./static/videos/success_2d.mp4" data-ph-ratio="portrait"
+               data-ph="V8a success_2d | Clean reference run."></video>
+        <p class="caption" data-shot="success"></p>
+      </div>
+      <div class="column is-half-mobile is-one-quarter-tablet">
+        <h3 class="clip-title is-size-6"><code>penetration</code></h3>
+        <video class="clip b-fail" autoplay muted loop playsinline controls src="./static/videos/defect_penetration_2d.mp4" data-ph-ratio="portrait"
+               data-ph="V16 defect_penetration_2d | Softened contact: the peg sinks into the wall."></video>
+        <p class="caption" data-shot="defect_penetration"></p>
+      </div>
+      <div class="column is-half-mobile is-one-quarter-tablet">
+        <h3 class="clip-title is-size-6"><code>solver</code></h3>
+        <video class="clip b-fail" autoplay muted loop playsinline controls src="./static/videos/defect_solver_2d.mp4" data-ph-ratio="portrait"
+               data-ph="V17 defect_solver_2d | Timestep x15, 3 iterations: false stop, large penetration."></video>
+        <p class="caption" data-shot="defect_solver"></p>
+      </div>
+      <div class="column is-half-mobile is-one-quarter-tablet">
+        <h3 class="clip-title is-size-6"><code>whitney_label</code></h3>
+        <video class="clip b-fail" autoplay muted loop playsinline controls src="./static/videos/defect_label_2d.mp4" data-ph-ratio="portrait"
+               data-ph="V11 defect_label_2d | Fully inserted peg, label flipped to JAM by the injected defect."></video>
+        <p class="caption">Fully inserted, but the stored label says <span class="outcome outcome-jam">jam</span>.</p>
+      </div>
+    </div>
+
+    <h3 class="clip-title mt-5"><code>friction</code>: declared μ = 0.1, simulated μ = 0.3</h3>
+    <div class="columns">
+      <div class="column is-half">
+        <video class="clip b-success" autoplay muted loop playsinline controls src="./static/videos/fric_mu01_3d.mp4" data-ph-ratio="wide"
+               data-ph="V12 fric_mu01_3d | Clean run at μ 0.1."></video>
+        <p class="caption" data-shot="fric_mu01">Clean</p>
+      </div>
+      <div class="column is-half">
+        <video class="clip b-fail" autoplay muted loop playsinline controls src="./static/videos/defect_friction_3d.mp4" data-ph-ratio="wide"
+               data-ph="V18 defect_friction_3d | Same declared parameters, friction defect: behaves like μ 0.3."></video>
+        <p class="caption" data-shot="defect_friction"></p>
+      </div>
+    </div>
+  </div>
+  <div class="container section-narrow">
+    <h3 class="clip-title mt-5">Watch the agent work</h3>
+    <p class="note" style="margin-bottom: 12px;">
+      Replay of a real campaign log (<code>events.jsonl</code>): every line, tool call and alert is the model's own output,
+      only the clock is sped up. The green line is our evaluation against the injected defects; the agent never sees it.
+    </p>
+    <div id="agent-replay">
+      <div class="ar-live">
+        <div class="ar-wrap">
+          <div class="ar-term">
+            <div class="ar-term-head">
+              <span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span>
+              <span class="ar-model">peg-agent</span><span class="ar-clock"></span>
+            </div>
+            <div class="ar-term-body" aria-live="polite"></div>
+          </div>
+          <div class="ar-side">
+            <h4>Campaign runs (execution order)</h4>
+            <div class="ar-legend"><span><i class="o-success"></i>success</span><span><i class="o-jam"></i>jam</span><span><i class="o-miss"></i>miss</span><span><i class="o-unstable"></i>unstable</span></div>
+            <div class="ar-grid"></div>
+            <div class="ar-flag-title">agent is watching the campaign…</div>
+            <video class="ar-clip is-hidden" muted loop playsinline></video>
+            <button class="button is-small is-dark is-rounded ar-restart"><span class="icon"><i class="fas fa-redo"></i></span><span>Replay</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="ar-fallback">
+        <video class="clip b-neutral" autoplay muted loop playsinline controls src="./static/videos/agent_replay.mp4" data-ph-ratio="wide"
+               data-ph="V20 agent_replay | Terminal replay of a real campaign: batches, agent tool calls, the alert, then the flagged run's simulation. tools/render_agent_replay.py"></video>
+      </div>
+    </div>
+    <p class="has-text-centered is-size-7 mt-2"><a href="./static/videos/agent_replay.mp4">Download the replay as a video</a></p>
+
+    <div class="has-text-centered mt-5">
+      <img class="figure" src="./static/diagrams/rq2_evaluation.png" data-ph-ratio="diagram"
+           data-ph="D3 rq2_evaluation | Campaign stream with injected defects, public-view filter, agent vs rule monitor, matching to ground truth, precision / recall / false alarms.">
+    </div>
+
+    <h3 class="clip-title mt-6">Results on the sealed test set</h3>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-hoverable">
+        <thead>
+          <tr><th>Metric</th><th>Rule monitor</th><th>qwen3.5:9b (local)</th><th>Haiku 5.5</th><th>Haiku 5.5, no whitney_check</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Precision ↑</td><td>0.61 <span class="pm">[0.55, 0.67]</span></td><td>0.29 <span class="pm">[0.25, 0.35]</span></td><td>0.62 <span class="pm">[0.54, 0.71]</span></td><td><strong>0.88</strong> <span class="pm">[0.84, 0.92]</span></td></tr>
+          <tr><td>Recall ↑</td><td><strong>0.80</strong> <span class="pm">[0.73, 0.87]</span></td><td>0.61 <span class="pm">[0.49, 0.71]</span></td><td>0.61 <span class="pm">[0.52, 0.69]</span></td><td>0.66 <span class="pm">[0.57, 0.73]</span></td></tr>
+          <tr><td>Correct diagnosis ↑</td><td><strong>0.63</strong> <span class="pm">[0.55, 0.70]</span></td><td>0.36 <span class="pm">[0.29, 0.43]</span></td><td>0.53 <span class="pm">[0.45, 0.61]</span></td><td>0.60 <span class="pm">[0.50, 0.69]</span></td></tr>
+          <tr><td>False alarms / 100 sims, defect campaigns ↓</td><td>2.00 <span class="pm">[1.46, 2.58]</span></td><td>4.76 <span class="pm">[3.54, 6.21]</span></td><td>1.21 <span class="pm">[0.83, 1.67]</span></td><td><strong>0.28</strong> <span class="pm">[0.17, 0.39]</span></td></tr>
+          <tr><td>False alarms / 100 sims, clean campaigns ↓</td><td>2.13 <span class="pm">[1.75, 2.50]</span></td><td>5.42 <span class="pm">[4.58, 6.92]</span></td><td>1.96 <span class="pm">[0.54, 3.67]</span></td><td><strong>0.54</strong> <span class="pm">[0.08, 1.00]</span></td></tr>
+          <tr><td>Consistency over 3 runs ↑</td><td>n/a</td><td>47%</td><td>78%</td><td><strong>88%</strong></td></tr>
+          <tr class="ours"><td>Recall, monitor OR agent majority ↑</td><td>0.80</td><td><strong>0.88</strong></td><td>0.85</td><td>0.83</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Pooled over the 16 sealed campaigns × 3 runs, 95% cluster bootstrap CI over campaigns (10,000 resamples).
+      Only warning and critical notifications count; a detection names an affected run within 16 runs of the episode's end.</p>
+
+    <div class="columns mt-4">
+      <div class="column is-half">
+        <img class="figure" src="./static/images/rq2_model_swap.png" data-ph="F6 rq2_model_swap | qwen vs Haiku vs monitor.">
+        <p class="caption"><strong>Larger model.</strong> Swapping only the backend (qwen3.5:9b → Haiku 5.5) lifts precision by +0.33 to the
+          monitor's level and cuts false alarms, but recall does not move (0.00 [−0.07, +0.07]).</p>
+      </div>
+      <div class="column is-half">
+        <img class="figure" src="./static/images/rq2_ablation.png" data-ph="F7 rq2_ablation | Haiku with and without whitney_check vs monitor.">
+        <p class="caption"><strong>Tool ablation.</strong> Removing <code>whitney_check</code>, and nothing else, lifts precision to 0.88
+          (+0.28 vs monitor) and cuts false alarms below the monitor's; Whitney-type false alarms fall from 102 to 14. Recall stays below the monitor (−0.14).</p>
+      </div>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-10">
+        <img class="figure" src="./static/images/rq2_per_type.png" data-ph="F8 rq2_per_type | Recall per defect type and difficulty.">
+        <p class="caption"><strong>What no agent detects.</strong> No agent ever diagnoses a friction defect (Haiku 1/39 episode-runs without the theory tool,
+          3/39 with it; the monitor 6/13 episodes). A friction defect leaves only a shift towards jamming in one region of parameter space, which the monitor
+          sees by comparing neighbours and the agent, judging batch by batch, does not. Agent and monitor miss different episodes, so their union reaches a recall of 0.83-0.88.</p>
+      </div>
+    </div>
+
+    <div class="content mt-4">
+      <p><strong>Second provider (exploratory, 8 campaigns × 1 run).</strong> Muse Spark 1.3 without the theory tool reached precision 0.95 (18/19) and recall 0.57 (17/30),
+        against 0.88 / 0.60 for Haiku and 0.53 / 0.83 for the monitor on the same campaigns; with the tool its precision fell to 0.52.
+        <strong>Friction evidence (post hoc).</strong> A <code>friction_check</code> tool comparing contact forces with same-friction neighbours raised friction recall
+        from 0/13 to 6/13 episodes, at the cost of precision 0.55 and monitor-level false alarms.
+        <strong>Robustness.</strong> Two extra qwen runs per campaign (5 in total) stay inside the 3-run intervals.</p>
+    </div>
+
+    <h3 class="clip-title mt-5">Cost per supervised campaign (200 simulations)</h3>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-hoverable">
+        <thead><tr><th>Configuration</th><th>Requests</th><th>Prompt tokens</th><th>Output tokens</th><th>USD / run</th><th>USD / detection</th><th>Wall min / run</th></tr></thead>
+        <tbody>
+          <tr><td>qwen3.5:9b, 4-bit (local 12 GB GPU)</td><td>144</td><td>1,306k</td><td>51k</td><td>0</td><td>0</td><td>27.9</td></tr>
+          <tr><td>Haiku 5.5</td><td>60</td><td>377k</td><td>40k</td><td>0.045</td><td>0.020</td><td>3.5</td></tr>
+          <tr class="ours"><td>Haiku 5.5, no whitney_check</td><td>39</td><td>213k</td><td>28k</td><td>0.032</td><td>0.013</td><td>2.6</td></tr>
+          <tr><td>Muse Spark 1.3, no whitney_check (8 runs)</td><td>73</td><td>406k</td><td>30k</td><td>0.46</td><td>0.22</td><td>9.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Per agent run; prompt tokens include cached ones; wall time includes the simulations.</p>
+
+    <h3 class="clip-title mt-5">The rule monitor is a strong baseline</h3>
+    <div class="columns is-centered">
+      <div class="column is-10">
+        <img class="figure" src="./static/images/monitor_sweep.png" data-ph="F9 monitor_sweep | Monitor threshold sweep on pilot + dev campaigns.">
+        <p class="caption">Varying one monitor threshold at a time on the pilot and the 20 development campaigns (no test campaign) moves it along a
+          precision-recall trade-off (precision 0.30-0.64, recall 0.54-0.80); the sealed thresholds sit in the middle and no single change improves both.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div><hr class="section-rule"></div>
+
+<section class="section">
+  <div class="container section-narrow">
+    <h2 class="title is-2">RQ3: How Many Simulations to Find the Boundary?</h2>
+    <p class="lead">
+      The success/jam boundary is searched over clearance 40-400&nbsp;µm and tilt 0-5° per friction level with a budget of 160 simulations;
+      the error is the share of a 40&nbsp;×&nbsp;40 reference grid misclassified (target 1%). As expected, Bayesian optimization is the most
+      sample-efficient: lowest error AUC at every friction and the only stochastic method that reaches 1% in all 20 seeds (24,960 simulations in total).
+    </p>
+    <div class="columns is-vcentered">
+      <div class="column is-5">
+        <img class="figure" src="./static/diagrams/rq3_search.png" data-ph-ratio="square"
+             data-ph="D4 rq3_search | Four small panels on the same (c, tilt) plane: grid, Monte Carlo, bisection, Bayesian optimization sample points.">
+        <p class="caption">Real samples at μ&nbsp;=&nbsp;0.3, each method until its boundary error first reached 1&nbsp;% (BO and MC: median seed). Background: 40&nbsp;×&nbsp;40 reference grid. <code>tools/render_rq3_search.py</code></p>
+      </div>
+      <div class="column is-7">
+        <img class="figure" src="./static/images/rq3_mu03.png" data-ph="F10 rq3_mu03 | Boundary error vs simulations at μ 0.3.">
+      </div>
+    </div>
+    <div class="columns">
+      <div class="column is-half"><img class="figure" src="./static/images/rq3_mu01.png" data-ph="F11 rq3_mu01 | μ 0.1."></div>
+      <div class="column is-half"><img class="figure" src="./static/images/rq3_mu06.png" data-ph="F12 rq3_mu06 | μ 0.6."></div>
+    </div>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-hoverable">
+        <thead><tr><th>μ</th><th>Bayesian opt. (20 seeds)</th><th>Bisection</th><th>Grid + refine</th><th>Sobol Monte Carlo (20 seeds)</th></tr></thead>
+        <tbody>
+          <tr><td>0.1</td><td><strong>42</strong> <span class="pm">[36, 48]</span>; 20/20; AUC 0.0207</td><td>36; AUC 0.0243</td><td>92; AUC 0.0293</td><td>148 <span class="pm">[96, &gt;160]</span>; 11/20; AUC 0.0318</td></tr>
+          <tr><td>0.3</td><td><strong>32</strong> <span class="pm">[32, 36]</span>; 20/20; AUC 0.0156</td><td>36; AUC 0.0256</td><td>52; AUC 0.0199</td><td>96 <span class="pm">[68, 112]</span>; 17/20; AUC 0.0235</td></tr>
+          <tr><td>0.6</td><td><strong>28</strong> <span class="pm">[26, 28]</span>; 20/20; AUC 0.0111</td><td>32; AUC 0.0223</td><td>48; AUC 0.0224</td><td>108 <span class="pm">[82, 156]</span>; 15/20; AUC 0.0251</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Simulations to 1% boundary error: median over all seeds, non-reaching seeds censored at 160, 95% seed-bootstrap CI; seeds reaching 1%; median error AUC.
+      Bisection needs fewer simulations than the BO median at μ = 0.1 (inside the BO interval) but has a higher AUC everywhere.</p>
+  </div>
+</section>
+
+<div><hr class="section-rule"></div>
+
+<section class="section" id="data">
+  <div class="container content section-narrow">
+    <h2 class="title is-2">Data and Availability</h2>
+    <p>
+      This page accompanies a manuscript prepared for the <em>U.P.B. Scientific Bulletin, Series C</em>.
+      The figures of the article and the processed data behind every table and figure (CSV and JSON, with a README that maps each
+      file to its table or figure) are public now in the <a href="https://github.com/andrei-staicu/proactive-peg-agent">GitHub repository</a>:
+      <a href="https://github.com/andrei-staicu/proactive-peg-agent/tree/main/figures">figures/</a> and <a href="https://github.com/andrei-staicu/proactive-peg-agent/tree/main/data">data/</a>.
+    </p>
+    <p>
+      The code (simulator, Whitney module, campaign harness, rule monitor, agent prompt and tools, analysis scripts),
+      the instructions to rerun everything and the raw campaign data (95&nbsp;MB: results databases, agent logs and every MuJoCo run,
+      with SHA-256 sums) will be released upon publication of the article, archived on Zenodo under
+      <strong>doi:10.5281/zenodo.25460248</strong> (reserved; the DOI resolves once the record is published).
+      Each campaign records the code version, MuJoCo version, model identifier or digest, prompt hash and sampling settings.
+    </p>
+    <table class="table is-bordered">
+      <thead><tr><th>Level</th><th>What it reproduces</th><th>Needs</th><th>Available</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>every table and figure from the processed data</td><td><code>data/</code> in this repository</td><td>now</td></tr>
+        <tr><td>B</td><td>every table and figure from the raw campaign data, plus a laptop-scale rerun</td><td>code + Zenodo record</td><td>on publication</td></tr>
+        <tr><td>C</td><td>the full campaigns (optionally with the agent)</td><td>code + Zenodo record, multi-core PC</td><td>on publication</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container content section-narrow">
+    <h2 class="title">BibTeX</h2>
+<pre><code>@article{staicu2027pegagent,
+  title   = {A Proactive {AI} Agent for Supervising Simulation Campaigns of Robotic Peg-in-Hole Assembly with {ISO} 286 Fits},
+  author  = {Staicu, Andrei-Alexandru and Gheorghi{\c{t}}{\u{a}}, Vlad and Dumitrescu, Andy},
+  journal = {UPB Scientific Bulletin, Series C: Electrical Engineering and Computer Science},
+  year    = {2027}
+}
+
+@dataset{staicu2027pegagentdata,
+  title     = {Peg-Agent campaign data, version 1.0.0},
+  author    = {Staicu, Andrei-Alexandru and Gheorghi{\c{t}}{\u{a}}, Vlad and Dumitrescu, Andy},
+  publisher = {Zenodo},
+  year      = {2027},
+  doi       = {10.5281/zenodo.25460248}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>
+        Page layout adapted from <a href="https://nerfies.github.io/">Nerfies</a> and
+        <a href="https://rpl-humanoid.github.io/">RPL</a>, licensed under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+        Panda model from <a href="https://github.com/google-deepmind/mujoco_menagerie">MuJoCo Menagerie</a> (Apache-2.0).
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="./static/js/page.js"></script>
+<script src="./static/js/agent_replay.js"></script>
+</body>
+</html>

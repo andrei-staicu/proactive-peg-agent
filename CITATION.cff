@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use these data or figures, please cite the article and the dataset."
+title: "Proactive Peg-Agent: figures and processed data"
+type: dataset
+version: 1.0.0
+date-released: 2026-12-21
+license: CC-BY-4.0
+repository: "https://github.com/andrei-staicu/proactive-peg-agent"
+url: "https://andrei-staicu.github.io/proactive-peg-agent/"
+authors:
+  - family-names: Staicu
+    given-names: Andrei-Alexandru
+    affiliation: "National University of Science and Technology POLITEHNICA Bucharest"
+  - family-names: Gheorghiță
+    given-names: Vlad
+    affiliation: "National University of Science and Technology POLITEHNICA Bucharest"
+  - family-names: Dumitrescu
+    given-names: Andy
+    affiliation: "National University of Science and Technology POLITEHNICA Bucharest"
+keywords:
+  - peg-in-hole
+  - MuJoCo
+  - robotic assembly
+  - ISO 286 fits
+  - AI agent
+  - simulation campaign
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25460248
+    description: "Full data release and code (Zenodo, published upon acceptance of the article)"
+preferred-citation:
+  type: article
+  title: "A Proactive AI Agent for Supervising Simulation Campaigns of Robotic Peg-in-Hole Assembly with ISO 286 Fits"
+  authors:
+    - family-names: Staicu
+      given-names: Andrei-Alexandru
+    - family-names: Gheorghiță
+      given-names: Vlad
+    - family-names: Dumitrescu
+      given-names: Andy
+  journal: "U.P.B. Scientific Bulletin, Series C"
+  year: 2027
+  status: in-preparation

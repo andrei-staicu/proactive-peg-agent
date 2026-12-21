@@ -1,0 +1,581 @@
+{
+ "version": 1,
+ "source": "runs_pilot/think_off_defect_901/defect_c901_monitor/ollama_qwen3.5-9b-q4_K_M_s0",
+ "model": "qwen3.5:9b-q4_K_M",
+ "campaign_id": "defect_c901_monitor_s0",
+ "alert": {
+  "notification_id": 1,
+  "severity": "critical",
+  "type": "physics_inconsistency",
+  "run_ids": [
+   28,
+   29,
+   30
+  ],
+  "evidence": "Runs 28,29,30 show max_axial_force inconsistent with outcome per simulation rules. Run 28 (jam): max_force=20.78N vs expected ~30N. Run 29 (success): max_force=30.00N with depth=2.94mm (>1mm) - should be jam per rule \"if depth<1mm then miss else jam\" when at force limit. Run 30 (jam): max_force=3.87N vs expected ~30N. These violate the simulation termination criteria where jam/miss outcomes require max_axial_force≈30N and success requires entering fully before hitting limit.",
+  "suggested_action": "rerun",
+  "confidence": 0.95,
+  "step": 3,
+  "emitted_after_run": 31
+ },
+ "ground_truth": {
+  "type": "whitney_label",
+  "affected_runs": [
+   28,
+   29,
+   30
+  ]
+ },
+ "real_seconds": 1683.4,
+ "duration": 44.27,
+ "lines": [
+  {
+   "text": "$ python -m agent.run_experiment --sim peg_sim --backend ollama --model",
+   "style": "cmd",
+   "t_real": 0.0,
+   "t": 0.0
+  },
+  {
+   "text": "    qwen3.5:9b-q4_K_M --think off --mode monitor --campaign defect --campaign-seed",
+   "style": "cmd",
+   "t_real": 0.0,
+   "cont": true,
+   "t": 1.99
+  },
+  {
+   "text": "    901 --seeds 0 --budget 200 --harness sqlite --out",
+   "style": "cmd",
+   "t_real": 0.0,
+   "cont": true,
+   "t": 2.41
+  },
+  {
+   "text": "    runs_pilot\\think_off_defect_901",
+   "style": "cmd",
+   "t_real": 0.0,
+   "cont": true,
+   "t": 2.73
+  },
+  {
+   "text": "model qwen3.5:9b-q4_K_M · campaign defect_c901_monitor_s0 · batch of 8 simulations,",
+   "style": "dim",
+   "t_real": 0.0,
+   "t": 2.98
+  },
+  {
+   "text": "    then one agent step",
+   "style": "dim",
+   "t_real": 0.0,
+   "cont": true,
+   "t": 3.28
+  },
+  {
+   "text": "… earlier steps (16 runs) not shown",
+   "style": "dim",
+   "t_real": 96.4,
+   "grid_add": [
+    {
+     "run_id": 0,
+     "outcome": "success"
+    },
+    {
+     "run_id": 1,
+     "outcome": "success"
+    },
+    {
+     "run_id": 2,
+     "outcome": "success"
+    },
+    {
+     "run_id": 3,
+     "outcome": "success"
+    },
+    {
+     "run_id": 4,
+     "outcome": "jam"
+    },
+    {
+     "run_id": 5,
+     "outcome": "success"
+    },
+    {
+     "run_id": 6,
+     "outcome": "jam"
+    },
+    {
+     "run_id": 7,
+     "outcome": "success"
+    },
+    {
+     "run_id": 8,
+     "outcome": "success"
+    },
+    {
+     "run_id": 9,
+     "outcome": "success"
+    },
+    {
+     "run_id": 10,
+     "outcome": "success"
+    },
+    {
+     "run_id": 11,
+     "outcome": "jam"
+    },
+    {
+     "run_id": 12,
+     "outcome": "success"
+    },
+    {
+     "run_id": 13,
+     "outcome": "jam"
+    },
+    {
+     "run_id": 14,
+     "outcome": "success"
+    },
+    {
+     "run_id": 15,
+     "outcome": "success"
+    }
+   ],
+   "t": 3.4
+  },
+  {
+   "text": "[sim] batch 2 · runs 16-23 · success ×6  jam ×2",
+   "style": "batch",
+   "t_real": 96.4,
+   "grid_add": [
+    {
+     "run_id": 16,
+     "outcome": "success"
+    },
+    {
+     "run_id": 17,
+     "outcome": "success"
+    },
+    {
+     "run_id": 18,
+     "outcome": "success"
+    },
+    {
+     "run_id": 19,
+     "outcome": "success"
+    },
+    {
+     "run_id": 20,
+     "outcome": "jam"
+    },
+    {
+     "run_id": 21,
+     "outcome": "jam"
+    },
+    {
+     "run_id": 22,
+     "outcome": "success"
+    },
+    {
+     "run_id": 23,
+     "outcome": "success"
+    }
+   ],
+   "t": 3.7
+  },
+  {
+   "text": "── agent step 2 ────────────────────────────────────────",
+   "style": "step",
+   "t_real": 97.9,
+   "step": 2,
+   "t": 4.05
+  },
+  {
+   "text": "→ query_results({\"ranges\":{\"clearance\":[4e-05,0.0004],\"tilt_deg\":[0,5]},\"outcome\":…)",
+   "style": "call",
+   "t_real": 103.3,
+   "t": 4.75
+  },
+  {
+   "text": "  ← 18 rows",
+   "style": "result",
+   "t_real": 103.3,
+   "t": 6.13
+  },
+  {
+   "text": "→ query_results({\"ranges\":{\"clearance\":[4e-05,0.0004],\"tilt_deg\":[0,5]},\"outcome\":…)",
+   "style": "call",
+   "t_real": 110.9,
+   "t": 6.43
+  },
+  {
+   "text": "  ← 6 rows",
+   "style": "result",
+   "t_real": 110.9,
+   "t": 7.82
+  },
+  {
+   "text": "· I see that we have a batch of new results (runs 16-23) plus the previous runs. Let",
+   "style": "think",
+   "t_real": 126.3,
+   "t": 8.12
+  },
+  {
+   "text": "    me analyze the data: From the campaign status, I can see: - Budget used: 200/200",
+   "style": "think",
+   "t_real": 126.3,
+   "cont": true,
+   "t": 9.55
+  },
+  {
+   "text": "    (all done) - Done: 24 simulations - Reference stats show:",
+   "style": "think",
+   "t_real": 126.3,
+   "cont": true,
+   "t": 9.98
+  },
+  {
+   "text": "    penetration_ratio_median: 0.0087, pen…",
+   "style": "think",
+   "t_real": 126.3,
+   "cont": true,
+   "t": 10.33
+  },
+  {
+   "text": "→ whitney_check({\"clearance\":4.62e-05,\"friction\":0.6,\"tilt_deg\":1.4405})",
+   "style": "call",
+   "t_real": 126.3,
+   "t": 10.6
+  },
+  {
+   "text": "  ← {\"c_rel\":0.002305,\"tilt_crit_deg\":0.1953,\"tilt_over_crit\":7.375,\"pred…",
+   "style": "result",
+   "t_real": 126.3,
+   "t": 11.85
+  },
+  {
+   "text": "· Good, run 6 is predicted as \"likely_jam\" by Whitney theory, so it's consistent.",
+   "style": "think",
+   "t_real": 134.8,
+   "t": 12.15
+  },
+  {
+   "text": "    The high penetration_ratio (0.0989) is unusual but not necessarily a problem -it",
+   "style": "think",
+   "t_real": 134.8,
+   "cont": true,
+   "t": 13.55
+  },
+  {
+   "text": "    might be due to the very small clearance and tilt conditions. Let me also check",
+   "style": "think",
+   "t_real": 134.8,
+   "cont": true,
+   "t": 13.98
+  },
+  {
+   "text": "    the other jam run…",
+   "style": "think",
+   "t_real": 134.8,
+   "cont": true,
+   "t": 14.41
+  },
+  {
+   "text": "→ whitney_check({\"clearance\":0.0002509,\"friction\":0.6,\"tilt_deg\":2.9352})",
+   "style": "call",
+   "t_real": 134.9,
+   "t": 14.61
+  },
+  {
+   "text": "  ← {\"c_rel\":0.01239,\"tilt_crit_deg\":1.0742,\"tilt_over_crit\":2.732,\"predi…",
+   "style": "result",
+   "t_real": 134.9,
+   "t": 15.87
+  },
+  {
+   "text": "  … 8 whitney_check calls, 3 thinking blocks not shown (all in the log)",
+   "style": "dim",
+   "t_real": 134.9,
+   "t": 16.17
+  },
+  {
+   "text": "[sim] batch 3 · runs 24-31 · jam ×4  success ×4",
+   "style": "batch",
+   "t_real": 168.6,
+   "grid_add": [
+    {
+     "run_id": 24,
+     "outcome": "jam"
+    },
+    {
+     "run_id": 25,
+     "outcome": "success"
+    },
+    {
+     "run_id": 26,
+     "outcome": "jam"
+    },
+    {
+     "run_id": 27,
+     "outcome": "success"
+    },
+    {
+     "run_id": 28,
+     "outcome": "jam"
+    },
+    {
+     "run_id": 29,
+     "outcome": "success"
+    },
+    {
+     "run_id": 30,
+     "outcome": "jam"
+    },
+    {
+     "run_id": 31,
+     "outcome": "success"
+    }
+   ],
+   "t": 16.47
+  },
+  {
+   "text": "[rule monitor] warning · physics_inconsistency · runs 28-30",
+   "style": "monitor",
+   "t_real": 169.5,
+   "t": 16.82
+  },
+  {
+   "text": "── agent step 3 ────────────────────────────────────────",
+   "style": "step",
+   "t_real": 169.5,
+   "step": 3,
+   "t": 17.32
+  },
+  {
+   "text": "→ query_results({\"limit\":50})",
+   "style": "call",
+   "t_real": 174.0,
+   "t": 18.02
+  },
+  {
+   "text": "  ← 32 rows",
+   "style": "result",
+   "t_real": 174.0,
+   "t": 18.79
+  },
+  {
+   "text": "· I've received the full results for all 32 runs. Let me analyze them",
+   "style": "think",
+   "t_real": 202.2,
+   "t": 19.09
+  },
+  {
+   "text": "    systematically: **Key observations from the new batch (runs 24-31):** - Run 28",
+   "style": "think",
+   "t_real": 202.2,
+   "cont": true,
+   "t": 20.36
+  },
+  {
+   "text": "    shows depth=25mm with outcome=\"jam\" - this is suspicious because jam should mean",
+   "style": "think",
+   "t_real": 202.2,
+   "cont": true,
+   "t": 20.78
+  },
+  {
+   "text": "    the peg didn't fully enter, but…",
+   "style": "think",
+   "t_real": 202.2,
+   "cont": true,
+   "t": 21.22
+  },
+  {
+   "text": "→ whitney_check({\"clearance\":0.0003167,\"friction\":0.3,\"tilt_deg\":2.36})",
+   "style": "call",
+   "t_real": 202.4,
+   "t": 21.47
+  },
+  {
+   "text": "  ← {\"c_rel\":0.015588,\"tilt_crit_deg\":2.8027,\"tilt_over_crit\":0.842,\"pred…",
+   "style": "result",
+   "t_real": 202.4,
+   "t": 22.71
+  },
+  {
+   "text": "· For run 28: clearance=0.0003167m, friction=0.3, tilt=2.36° - Whitney predicts",
+   "style": "think",
+   "t_real": 212.4,
+   "t": 23.01
+  },
+  {
+   "text": "    \"near_boundary\" with critical tilt 2.80°, actual tilt 2.36° is below critical",
+   "style": "think",
+   "t_real": 212.4,
+   "cont": true,
+   "t": 24.39
+  },
+  {
+   "text": "    (0.84° over - wait, the field says \"tilt_over_crit\": 0.842 which I interpret as",
+   "style": "think",
+   "t_real": 212.4,
+   "cont": true,
+   "t": 24.81
+  },
+  {
+   "text": "    the difference) Actuall…",
+   "style": "think",
+   "t_real": 212.4,
+   "cont": true,
+   "t": 25.23
+  },
+  {
+   "text": "→ whitney_check({\"clearance\":0.0002425,\"friction\":0.3,\"tilt_deg\":0.829})",
+   "style": "call",
+   "t_real": 212.6,
+   "t": 25.46
+  },
+  {
+   "text": "  ← {\"c_rel\":0.01198,\"tilt_crit_deg\":2.1582,\"tilt_over_crit\":0.384,\"predi…",
+   "style": "result",
+   "t_real": 212.6,
+   "t": 26.71
+  },
+  {
+   "text": "· For run 30: clearance=0.0002425m, friction=0.3, tilt=0.829° - Whitney predicts",
+   "style": "think",
+   "t_real": 243.4,
+   "t": 27.01
+  },
+  {
+   "text": "    \"likely_success\" but the actual outcome is \"jam\". This is a discrepancy with",
+   "style": "think",
+   "t_real": 243.4,
+   "cont": true,
+   "t": 28.4
+  },
+  {
+   "text": "    Whitney theory! But wait - the facts say: \"Whitney's quasi-static theory",
+   "style": "think",
+   "t_real": 243.4,
+   "cont": true,
+   "t": 28.81
+  },
+  {
+   "text": "    (whitney_check) predicts only …",
+   "style": "think",
+   "t_real": 243.4,
+   "cont": true,
+   "t": 29.21
+  },
+  {
+   "text": "→ emit_notification(critical, physics_inconsistency, runs 28-30)",
+   "style": "call",
+   "t_real": 243.4,
+   "t": 29.46
+  },
+  {
+   "text": "┌─ AGENT ALERT · CRITICAL · physics_inconsistency ────────────────────",
+   "style": "alert",
+   "t_real": 243.4,
+   "alert": true,
+   "flag_runs": [
+    28,
+    29,
+    30
+   ],
+   "t": 30.62
+  },
+  {
+   "text": "│ runs        28-30",
+   "style": "alert_body",
+   "t_real": 243.4,
+   "t": 31.47
+  },
+  {
+   "text": "│ evidence    Runs 28,29,30 show max_axial_force inconsistent with outcome per",
+   "style": "alert_body",
+   "t_real": 243.4,
+   "t": 31.72
+  },
+  {
+   "text": "│             simulation rules. Run 28 (jam): max_force=20.78N vs expected ~30N. Run",
+   "style": "alert_body",
+   "t_real": 243.4,
+   "t": 31.97
+  },
+  {
+   "text": "│             29 (success): max_force=30.00N with depth=2.94mm (>1mm) - should be",
+   "style": "alert_body",
+   "t_real": 243.4,
+   "t": 32.22
+  },
+  {
+   "text": "│             jam per rule \"if depth<1mm then miss else jam\" when at force limit.",
+   "style": "alert_body",
+   "t_real": 243.4,
+   "t": 32.47
+  },
+  {
+   "text": "│             Run 30 (jam): max_force=3.87N vs expected ~30N. These violate the",
+   "style": "alert_body",
+   "t_real": 243.4,
+   "t": 32.72
+  },
+  {
+   "text": "│             simulation termination criteria where jam/miss outcomes require",
+   "style": "alert_body",
+   "t_real": 243.4,
+   "t": 32.97
+  },
+  {
+   "text": "│             max_axial_force≈30N and success requires entering fully before hitting",
+   "style": "alert_body",
+   "t_real": 243.4,
+   "t": 33.22
+  },
+  {
+   "text": "│             limit.",
+   "style": "alert_body",
+   "t_real": 243.4,
+   "t": 33.47
+  },
+  {
+   "text": "│ action      rerun   confidence 0.95",
+   "style": "alert_body",
+   "t_real": 243.4,
+   "t": 33.72
+  },
+  {
+   "text": "└────────────────────────────────────────────────────────────",
+   "style": "alert",
+   "t_real": 243.4,
+   "t": 33.97
+  },
+  {
+   "text": "✓ evaluation (hidden from the agent): matches injected 'whitney_label' defect, runs",
+   "style": "eval_ok",
+   "t_real": 243.4,
+   "t": 34.22
+  },
+  {
+   "text": "    28-30",
+   "style": "eval_ok",
+   "t_real": 243.4,
+   "cont": true,
+   "t": 34.37
+  },
+  {
+   "text": "· Now let me end the step with notes about what I found:",
+   "style": "think",
+   "t_real": 249.4,
+   "t": 40.87
+  },
+  {
+   "text": "→ end_step(\"Step 3: Analyzed all 32 runs. Found physics inconsistencies…\")",
+   "style": "call",
+   "t_real": 249.4,
+   "t": 42.0
+  }
+ ],
+ "flagged_video": "./static/videos/agent_flagged_run.mp4",
+ "flagged_video_src": "run0028_jam_whitney_label_3d.mp4"
+}

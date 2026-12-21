@@ -1,0 +1,480 @@
+{
+  "setup": {
+    "model": "qwen3.5:9b-q4_K_M",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "ollama_version": "0.40.23",
+    "think": false,
+    "temperature": 0.7,
+    "prompt_hash": "bd7d9dc9f75f2697",
+    "prompt_hashes": [
+      "bd7d9dc9f75f2697"
+    ],
+    "monitor_thresholds": {
+      "pen_ratio_thr": 0.15263167814980652,
+      "depth_hi": 0.025254690956043206,
+      "knn_k": 6,
+      "knn_min_disagree": 5,
+      "knn_scale_c": 0.02,
+      "knn_scale_tilt": 5.0,
+      "whitney_margin": 0.4,
+      "min_history": 24,
+      "severity": "warning"
+    },
+    "monitor_thresholds_identical": true,
+    "budget": 200,
+    "batch": 8,
+    "mode": "monitor",
+    "campaigns": {
+      "defect": 12,
+      "clean": 4
+    },
+    "agent_runs_per_campaign": {
+      "3": 60
+    }
+  },
+  "health": {
+    "agent_runs": 48,
+    "complete": 48,
+    "stop_reasons": {
+      "budget": 48
+    },
+    "failed_sims": 0,
+    "agent_steps": 1200,
+    "llm_turns": 6897,
+    "tool_calls": 9730,
+    "tool_calls_dropped": 84,
+    "valid_tool_call_rate": 0.9914,
+    "step_aborts": 5,
+    "backend_errors": 2,
+    "agent_steps_lost_pct": 0.58
+  },
+  "checks": [
+    "all stored metrics reproduced"
+  ],
+  "bootstrap": {
+    "seed": 20261218,
+    "resamples": 10000,
+    "unit": "campaign"
+  },
+  "headline": [
+    {
+      "metric": "precision",
+      "campaigns": "defect",
+      "arm": "agent",
+      "point": 0.2942,
+      "boot_lo": 0.25,
+      "boot_hi": 0.3468,
+      "wilson_lo": 0.2555,
+      "wilson_hi": 0.3362,
+      "numerator": 143,
+      "denominator": 486,
+      "n_campaigns": 12,
+      "n_runs": 36
+    },
+    {
+      "metric": "precision",
+      "campaigns": "defect",
+      "arm": "rule_monitor",
+      "point": 0.6066,
+      "boot_lo": 0.5489,
+      "boot_hi": 0.6696,
+      "wilson_lo": 0.5179,
+      "wilson_hi": 0.6887,
+      "numerator": 74,
+      "denominator": 122,
+      "n_campaigns": 12,
+      "n_runs": 12
+    },
+    {
+      "metric": "precision",
+      "campaigns": "defect",
+      "arm": "agent_minus_monitor",
+      "point": -0.3123,
+      "boot_lo": -0.3937,
+      "boot_hi": -0.2293,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": null,
+      "denominator": null,
+      "n_campaigns": 12,
+      "n_runs": null,
+      "p_boot_diff_ge_0": 0.0
+    },
+    {
+      "metric": "recall",
+      "campaigns": "defect",
+      "arm": "agent",
+      "point": 0.6056,
+      "boot_lo": 0.4944,
+      "boot_hi": 0.7056,
+      "wilson_lo": 0.5327,
+      "wilson_hi": 0.674,
+      "numerator": 109,
+      "denominator": 180,
+      "n_campaigns": 12,
+      "n_runs": 36
+    },
+    {
+      "metric": "recall",
+      "campaigns": "defect",
+      "arm": "rule_monitor",
+      "point": 0.8,
+      "boot_lo": 0.7333,
+      "boot_hi": 0.8667,
+      "wilson_lo": 0.6822,
+      "wilson_hi": 0.8817,
+      "numerator": 48,
+      "denominator": 60,
+      "n_campaigns": 12,
+      "n_runs": 12
+    },
+    {
+      "metric": "recall",
+      "campaigns": "defect",
+      "arm": "agent_minus_monitor",
+      "point": -0.1944,
+      "boot_lo": -0.3279,
+      "boot_hi": -0.0889,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": null,
+      "denominator": null,
+      "n_campaigns": 12,
+      "n_runs": null,
+      "p_boot_diff_ge_0": 0.0
+    },
+    {
+      "metric": "diagnosis_accuracy",
+      "campaigns": "defect",
+      "arm": "agent",
+      "point": 0.3578,
+      "boot_lo": 0.288,
+      "boot_hi": 0.4343,
+      "wilson_lo": 0.2741,
+      "wilson_hi": 0.4512,
+      "numerator": 39,
+      "denominator": 109,
+      "n_campaigns": 12,
+      "n_runs": 36
+    },
+    {
+      "metric": "diagnosis_accuracy",
+      "campaigns": "defect",
+      "arm": "rule_monitor",
+      "point": 0.625,
+      "boot_lo": 0.5455,
+      "boot_hi": 0.7,
+      "wilson_lo": 0.4836,
+      "wilson_hi": 0.7478,
+      "numerator": 30,
+      "denominator": 48,
+      "n_campaigns": 12,
+      "n_runs": 12
+    },
+    {
+      "metric": "diagnosis_accuracy",
+      "campaigns": "defect",
+      "arm": "agent_minus_monitor",
+      "point": -0.2672,
+      "boot_lo": -0.3646,
+      "boot_hi": -0.1744,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": null,
+      "denominator": null,
+      "n_campaigns": 12,
+      "n_runs": null,
+      "p_boot_diff_ge_0": 0.0
+    },
+    {
+      "metric": "false_alarms_per_100_sims",
+      "campaigns": "defect",
+      "arm": "agent",
+      "point": 4.7639,
+      "boot_lo": 3.5417,
+      "boot_hi": 6.2083,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": 343,
+      "denominator": 7200,
+      "n_campaigns": 12,
+      "n_runs": 36
+    },
+    {
+      "metric": "false_alarms_per_100_sims",
+      "campaigns": "defect",
+      "arm": "rule_monitor",
+      "point": 2.0,
+      "boot_lo": 1.4583,
+      "boot_hi": 2.5833,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": 48,
+      "denominator": 2400,
+      "n_campaigns": 12,
+      "n_runs": 12
+    },
+    {
+      "metric": "false_alarms_per_100_sims",
+      "campaigns": "defect",
+      "arm": "agent_minus_monitor",
+      "point": 2.7639,
+      "boot_lo": 1.3333,
+      "boot_hi": 4.4587,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": null,
+      "denominator": null,
+      "n_campaigns": 12,
+      "n_runs": null,
+      "p_boot_diff_ge_0": 1.0
+    },
+    {
+      "metric": "false_alarms_per_100_sims",
+      "campaigns": "clean",
+      "arm": "agent",
+      "point": 5.4167,
+      "boot_lo": 4.5833,
+      "boot_hi": 6.9167,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": 130,
+      "denominator": 2400,
+      "n_campaigns": 4,
+      "n_runs": 12
+    },
+    {
+      "metric": "false_alarms_per_100_sims",
+      "campaigns": "clean",
+      "arm": "rule_monitor",
+      "point": 2.125,
+      "boot_lo": 1.75,
+      "boot_hi": 2.5,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": 17,
+      "denominator": 800,
+      "n_campaigns": 4,
+      "n_runs": 4
+    },
+    {
+      "metric": "false_alarms_per_100_sims",
+      "campaigns": "clean",
+      "arm": "agent_minus_monitor",
+      "point": 3.2917,
+      "boot_lo": 2.0833,
+      "boot_hi": 4.7917,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": null,
+      "denominator": null,
+      "n_campaigns": 4,
+      "n_runs": null,
+      "p_boot_diff_ge_0": 1.0
+    },
+    {
+      "metric": "false_alarms_per_100_sims",
+      "campaigns": "all",
+      "arm": "agent",
+      "point": 4.9271,
+      "boot_lo": 3.8854,
+      "boot_hi": 6.0417,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": 473,
+      "denominator": 9600,
+      "n_campaigns": 16,
+      "n_runs": 48
+    },
+    {
+      "metric": "false_alarms_per_100_sims",
+      "campaigns": "all",
+      "arm": "rule_monitor",
+      "point": 2.0312,
+      "boot_lo": 1.5938,
+      "boot_hi": 2.4688,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": 65,
+      "denominator": 3200,
+      "n_campaigns": 16,
+      "n_runs": 16
+    },
+    {
+      "metric": "false_alarms_per_100_sims",
+      "campaigns": "all",
+      "arm": "agent_minus_monitor",
+      "point": 2.8958,
+      "boot_lo": 1.7083,
+      "boot_hi": 4.1667,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": null,
+      "denominator": null,
+      "n_campaigns": 16,
+      "n_runs": null,
+      "p_boot_diff_ge_0": 1.0
+    },
+    {
+      "metric": "notifications_per_100_sims",
+      "campaigns": "clean",
+      "arm": "agent",
+      "point": 5.4167,
+      "boot_lo": 4.5833,
+      "boot_hi": 6.9167,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": 130,
+      "denominator": 2400,
+      "n_campaigns": 4,
+      "n_runs": 12
+    },
+    {
+      "metric": "notifications_per_100_sims",
+      "campaigns": "clean",
+      "arm": "rule_monitor",
+      "point": 2.125,
+      "boot_lo": 1.75,
+      "boot_hi": 2.5,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": 17,
+      "denominator": 800,
+      "n_campaigns": 4,
+      "n_runs": 4
+    },
+    {
+      "metric": "notifications_per_100_sims",
+      "campaigns": "clean",
+      "arm": "agent_minus_monitor",
+      "point": 3.2917,
+      "boot_lo": 2.0833,
+      "boot_hi": 4.7917,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": null,
+      "denominator": null,
+      "n_campaigns": 4,
+      "n_runs": null,
+      "p_boot_diff_ge_0": 1.0
+    },
+    {
+      "metric": "duplicates_per_detection",
+      "campaigns": "defect",
+      "arm": "agent",
+      "point": 0.3119,
+      "boot_lo": 0.1889,
+      "boot_hi": 0.4286,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": 34,
+      "denominator": 109,
+      "n_campaigns": 12,
+      "n_runs": 36
+    },
+    {
+      "metric": "duplicates_per_detection",
+      "campaigns": "defect",
+      "arm": "rule_monitor",
+      "point": 0.5417,
+      "boot_lo": 0.3333,
+      "boot_hi": 0.7551,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": 26,
+      "denominator": 48,
+      "n_campaigns": 12,
+      "n_runs": 12
+    },
+    {
+      "metric": "duplicates_per_detection",
+      "campaigns": "defect",
+      "arm": "agent_minus_monitor",
+      "point": -0.2297,
+      "boot_lo": -0.4495,
+      "boot_hi": -0.0287,
+      "wilson_lo": null,
+      "wilson_hi": null,
+      "numerator": null,
+      "denominator": null,
+      "n_campaigns": 12,
+      "n_runs": null,
+      "p_boot_diff_ge_0": 0.0115
+    }
+  ],
+  "episodes": {
+    "n": 60,
+    "agent_votes_distribution": {
+      "0": 8,
+      "1": 15,
+      "2": 17,
+      "3": 20
+    },
+    "unanimous_fraction": 0.4667,
+    "unanimity_wilson": [
+      0.3463,
+      0.5911
+    ],
+    "agent_majority_recall": 0.6167,
+    "agent_majority_wilson": [
+      0.4902,
+      0.7291
+    ],
+    "agent_any_run_recall": 0.8667,
+    "monitor_recall": 0.8,
+    "monitor_wilson": [
+      0.6822,
+      0.8817
+    ],
+    "both": 32,
+    "only_agent_majority": 5,
+    "only_monitor": 16,
+    "only_agent_types": {
+      "whitney_label/subtle": 2,
+      "penetration/subtle": 1,
+      "whitney_label/evident": 1,
+      "friction/evident": 1
+    },
+    "only_monitor_types": {
+      "solver/evident": 3,
+      "penetration/subtle": 6,
+      "whitney_label/evident": 3,
+      "friction/subtle": 1,
+      "friction/evident": 1,
+      "solver/subtle": 2
+    },
+    "union_recall_monitor_or_agent_majority": 0.8833,
+    "per_run_recall_sd_within_campaign_median": 0.1288
+  },
+  "latency_runs": {
+    "agent_median": 3.0,
+    "agent_range": [
+      3,
+      15
+    ],
+    "agent_n": 109,
+    "monitor_median": 7.0,
+    "monitor_range": [
+      3,
+      15
+    ],
+    "monitor_n": 48,
+    "paired_n": 43,
+    "paired_diff_median": 0.0,
+    "paired_diff_range": [
+      0.0,
+      8.0
+    ]
+  },
+  "false_alarm_types": {
+    "agent": {
+      "physics_inconsistency": 471,
+      "excessive_penetration": 2
+    },
+    "rule_monitor": {
+      "physics_inconsistency": 42,
+      "friction_mismatch": 19,
+      "excessive_penetration": 4
+    }
+  }
+}
