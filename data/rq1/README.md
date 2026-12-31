@@ -11,12 +11,13 @@ python tools/rq1_summary.py            # map + compliance -> results/rq1_summary
 
 ## Provenance
 
-| block | preset | command | units | runs | machine |
+| block | preset | command | units | runs | date |
 |---|---|---|---|---|---|
 | R1a | full | `python sensitivity.py --preset full --replicas 3` | 1008 boundaries | 6,506 | 2026-12-18 |
 | R1c | whitney | `python sensitivity.py --preset whitney --replicas 3` | 1188 boundaries | 8,612 | 2026-12-18 |
 | R1d | compliance | `python sensitivity.py --preset compliance --replicas 3` | 1296 boundaries | 11,601 | 2026-12-18 |
 | R1e/R1f | map | `python sensitivity.py --preset map --replicas 5` | 720 tilt sweeps | 43,920 | 2026-12-18 |
+| R1e ext | map_ext | `python sensitivity.py --preset map_ext --replicas 5` | 95 tilt sweeps (mu 0.1, 19 clearances ≥ 100 µm, 3.05-6°) | 5,700 | 2026-12-29 |
 
 Base settings: Panda + RCC, k_lat 1e4 N/m, k_rot 5 N·m/rad, compliance center 30 mm above the tip,
 force limit 30 N, dt 0.0002 s, solref 0.001. Map: 40 clearances 20-400 µm (log spaced) x mu 0.1/0.3/0.6
@@ -39,21 +40,37 @@ probability strictly between 0 and 1.
 |---|---|---|---|---|---|---|
 | R1c whitney | offset x chamfer, 11 ISO clearances | 250 | +0.16 (+0.08, +0.24) | −1.07 to +1.39 | 0.54 | 0.768 (0.738, 0.796) |
 | R1d compliance | k_lat x k_rot x L_g, 4 clearances | 380 | +0.23 (+0.18, +0.28) | −0.69 to +1.15 | 0.44 | 0.864 (0.842, 0.884) |
-| R1e map | 40 clearances, tilt only, theta* ≤ 3° | 99 | +0.38 (+0.32, +0.44) | | 0.43 | 0.779 (0.711, 0.828) |
+| R1e map | 40 clearances, tilt only, 0-3° (mu 0.1: 0-6° with map_ext) | 117 | +0.03 (−0.13, +0.19) | −1.73 to +1.80 | 0.65 | 0.814 (0.797, 0.829) |
 
 Per friction (bias / CCC):
 
 | mu | R1c whitney | R1d compliance | R1e map |
 |---|---|---|---|
-| 0.1 | −0.69 / 0.61 | −0.37 / 0.83 | −0.02 / 0.90 |
+| 0.1 | −0.69 / 0.61 | −0.37 / 0.83 | −0.85 / 0.74 |
 | 0.3 | +0.31 / 0.91 | +0.27 / 0.93 | +0.40 / 0.86 |
 | 0.6 | +0.64 / 0.55 | +0.57 / 0.70 | +0.58 / 0.60 |
 
-Within one friction level the map boundary follows the shape of Whitney's curve almost exactly
-(Pearson r ≥ 0.99 at every mu); the disagreement is a friction-dependent offset, not a different trend.
-This is why CCC inside one friction stratum can be low while r is near 1. The negative bias at mu 0.1 in
-R1c/R1d comes from large clearances where MuJoCo hits the 30 N force limit before Whitney's boundary; the
-map stops at 3° and does not reach them.
+Within one friction level the map boundary rises with clearance like Whitney's curve (Pearson r ≥ 0.99
+at every mu over the whole map), which is why CCC inside one stratum can be low while r is near 1. The
+difference is not a constant offset: it depends on friction and on clearance.
+
+mu 0.1 with map_ext (sweeps joined to 0-6°, Whitney's boundary searched analytically up to 20° instead of
+the 5° cap of the bisection in sensitivity.py). The difference goes from +0.24° at 20 µm through zero at
+about 54 µm to −0.59° at 100 µm, −1.47° at 159 µm, −1.68° at 172 µm and −3.13° at 400 µm. From 294 µm
+the simulated boundary levels off at 4.25-4.47° while Whitney's keeps rising to 7.6°. At or above 169 µm
+(12 points) the bias is −2.28° (−2.53, −2.05), CCC 0.12, r = 0.97. Pooling this with mu 0.6 (+0.80°)
+gives −0.46° and CCC 0.66 for the 33 map points at or above 169 µm.
+
+The 30 N force limit. All 4,616 jams in map_ext stop at the 30 N limit (30.00-30.08 N), 2.0-6.4 mm
+deep; this holds by construction, since descent stops at the limit. For 2,581 of them (56 %, 2.8-6.4 mm deep)
+Whitney's model with the same 30 N predicts success: there the simulated insertion needs more axial force than
+the quasi-static estimate. For the other 2,035 Whitney predicts wedging (1,950) or jamming (85) as well. The
+share grows with clearance: 0 of 600 at 100-108 µm, all 1,224 from 252 µm. Whitney's boundary itself depends on the force limit only above
+about 200 µm at mu 0.1 (e.g. 5.36° at 30 N vs 5.55° at 45 N at 200 µm; unchanged at 50 and 100 µm). In
+the geometry set raising the limit to 45 N removes the mean mu 0.1 bias (−0.69° → +0.08°), partly by
+cancellation (+0.56° at 40 µm, −0.63° at 169 µm, −1.09° at 195 µm, n = 2), so the force limit
+remains the likely cause of the mu 0.1 trend; whether it also explains the plateau above 290 µm was not
+tested (map_ext ran at 30 N only).
 
 ## Compliance (R1d)
 

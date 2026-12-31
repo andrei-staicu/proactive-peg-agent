@@ -44,7 +44,7 @@ records, results database). Bottom: the proactive agent sees only the public vie
 
 | Question | Result |
 | --- | --- |
-| **RQ1** When can the simulation be trusted? | Contact is stable above a relative clearance of **c\* = 8.4e-3** (169 µm at D = 20 mm; 6,506 runs, 1,008 boundaries). Above it the jam boundary follows Whitney (1982) with a bias of **+0.16° to +0.38°** and **CCC 0.77-0.86** (36,600 Panda map runs). |
+| **RQ1** When can the simulation be trusted? | The tilt limit is numerically stable under contact-parameter perturbations from a relative clearance of **c\* = 8.4e-3** (169 µm at D = 20 mm; 6,506 runs, 1,008 boundaries). Agreement with Whitney (1982) is a separate question: the boundary rises with clearance like the theory, but the difference depends on friction and clearance, from **−3.1° to +0.8°** (42,300 Panda map runs). |
 | **RQ2** Does the agent report the right problems? | On 16 sealed campaigns x 3 runs (12 defect, 4 clean), the rule monitor reaches **P 0.61 / R 0.80**. The local qwen3.5:9b agent: P 0.29 / R 0.61. Claude Haiku 5.5: P 0.62 / R 0.61. Haiku without the Whitney tool: **P 0.88 / R 0.66**, 0.28 false alarms per 100 runs (monitor 2.00). Agent and monitor together recall **0.83-0.88**. |
 | **RQ3** How many simulations to find the boundary? | Simulations to locate the jam boundary within 1% (median over 20 seeds, µ 0.1 / 0.3 / 0.6): Bayesian optimization **42 / 32 / 28**, bisection 36 / 36 / 32, grid 92 / 52 / 48, Monte Carlo 148 / 96 / 108. |
 

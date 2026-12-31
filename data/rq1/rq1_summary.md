@@ -2,26 +2,27 @@
 
 ## Outcome map (preset map)
 
-720 tilt sweeps (0 to 3 deg); sweeps with a success above a failed tilt: 0.
+720 tilt sweeps (0 to 6 deg; map_ext joined: mu 0.1 swept to 6 deg); sweeps with a success above a failed tilt: 0.
 
-- panda: 120 (clearance, friction) cells, 15 censored at the grid edge, max replica spread of the boundary 0.05 deg (26 cells with any spread).
+- panda: 120 (clearance, friction) cells, 3 censored at the grid edge, max replica spread of the boundary 0.05 deg (29 cells with any spread).
 - none: 120 (clearance, friction) cells, 120 censored at the grid edge, max replica spread of the boundary n/a deg (0 cells with any spread).
 
 Map boundary (mean over replicas) vs Whitney, Panda, uncensored on both sides:
 
 | stratum | clearance | n | bias [deg] (95% CI) | MAE [deg] | CCC (95% CI) | Pearson r |
 |---|---|---|---|---|---|---|
-| all | all | 99 | +0.38 (+0.32, +0.44) | 0.43 | 0.779 (0.711, 0.828) | 0.914 |
-| all | < 169 um | 78 | +0.33 (+0.27, +0.39) | 0.39 | 0.737 (0.635, 0.800) | 0.923 |
-| all | >= 169 um | 21 | +0.57 (+0.45, +0.68) | 0.57 | 0.510 (0.308, 0.649) | 0.934 |
-| mu 0.1 | all | 22 | -0.02 (-0.13, +0.08) | 0.20 | 0.901 (0.869, 0.915) | 0.997 |
-| mu 0.1 | < 169 um | 22 | -0.02 (-0.12, +0.08) | 0.20 | 0.901 (0.870, 0.914) | 0.997 |
-| mu 0.3 | all | 37 | +0.40 (+0.37, +0.43) | 0.40 | 0.856 (0.761, 0.902) | 0.993 |
-| mu 0.3 | < 169 um | 28 | +0.44 (+0.42, +0.46) | 0.44 | 0.593 (0.451, 0.674) | 0.995 |
-| mu 0.3 | >= 169 um | 9 | +0.27 (+0.19, +0.34) | 0.27 | 0.740 (0.434, 0.834) | 1.000 |
-| mu 0.6 | all | 40 | +0.58 (+0.53, +0.64) | 0.58 | 0.603 (0.493, 0.670) | 0.992 |
-| mu 0.6 | < 169 um | 28 | +0.49 (+0.44, +0.54) | 0.49 | 0.293 (0.204, 0.355) | 0.995 |
-| mu 0.6 | >= 169 um | 12 | +0.80 (+0.78, +0.81) | 0.80 | 0.238 (0.117, 0.315) | 0.999 |
+| all | all | 117 | +0.03 (-0.13, +0.19) | 0.65 | 0.814 (0.797, 0.829) | 0.955 |
+| all | < 169 um | 84 | +0.23 (+0.13, +0.32) | 0.44 | 0.812 (0.753, 0.838) | 0.954 |
+| all | >= 169 um | 33 | -0.46 (-0.95, +0.01) | 1.19 | 0.660 (0.593, 0.700) | 0.982 |
+| mu 0.1 | all | 40 | -0.85 (-1.19, -0.54) | 0.96 | 0.743 (0.676, 0.790) | 0.997 |
+| mu 0.1 | < 169 um | 28 | -0.24 (-0.44, -0.07) | 0.39 | 0.822 (0.760, 0.870) | 0.995 |
+| mu 0.1 | >= 169 um | 12 | -2.28 (-2.53, -2.05) | 2.28 | 0.122 (0.052, 0.168) | 0.968 |
+| mu 0.3 | all | 37 | +0.40 (+0.37, +0.43) | 0.40 | 0.856 (0.760, 0.903) | 0.993 |
+| mu 0.3 | < 169 um | 28 | +0.44 (+0.42, +0.46) | 0.44 | 0.593 (0.448, 0.675) | 0.995 |
+| mu 0.3 | >= 169 um | 9 | +0.27 (+0.20, +0.34) | 0.27 | 0.740 (0.432, 0.834) | 1.000 |
+| mu 0.6 | all | 40 | +0.58 (+0.53, +0.64) | 0.58 | 0.603 (0.491, 0.673) | 0.992 |
+| mu 0.6 | < 169 um | 28 | +0.49 (+0.44, +0.54) | 0.49 | 0.293 (0.205, 0.355) | 0.995 |
+| mu 0.6 | >= 169 um | 12 | +0.80 (+0.78, +0.81) | 0.80 | 0.238 (0.116, 0.314) | 0.999 |
 
 ## Compliance study (preset compliance)
 

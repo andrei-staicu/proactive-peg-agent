@@ -164,9 +164,9 @@
         and contact simulators fail silently. We evaluate a <strong>proactive large language model (LLM) agent</strong> that supervises
         a MuJoCo campaign of robotic peg-in-hole insertion and decides unprompted which findings deserve a human's attention.
         A Franka Panda arm with a passive remote centre compliance inserts a chamfered 20&nbsp;mm peg with clearances of
-        40-400&nbsp;µm at friction coefficients of 0.1, 0.3 and 0.6. A sensitivity study first bounds the credible domain:
-        the tilt limit is insensitive to contact parameters from 169&nbsp;µm (relative clearance 8.4&nbsp;×&nbsp;10<sup>−3</sup>)
-        and agrees with Whitney's quasi-static jamming theory with a bias of +0.16° to +0.38°. Into 16 sealed test campaigns
+        40-400&nbsp;µm at friction coefficients of 0.1, 0.3 and 0.6. A sensitivity study first gives a stability threshold:
+        the tilt limit holds under contact-parameter perturbations from 169&nbsp;µm (relative clearance 8.4&nbsp;×&nbsp;10<sup>−3</sup>)
+        and rises with clearance like Whitney's quasi-static jamming theory, with friction- and clearance-dependent errors (−3.1° to +0.8°). Into 16 sealed test campaigns
         we then inject four defect classes and compare the agent's notifications with a fixed-rule monitor over three repeated runs.
         With a small local model the agent is worse than the monitor on every metric (precision 0.29 vs 0.61). A larger model
         (Claude Haiku 5.5) raises precision to the monitor's level, and removing the theory tool, whose near-boundary predictions
@@ -182,8 +182,8 @@
 <section class="section pt-0" id="results">
   <div class="container section-narrow">
     <div class="columns is-multiline has-text-centered keynums">
-      <div class="column is-3"><p class="kn">169&nbsp;µm</p><p class="kl">credibility threshold<br>(c* = 8.4×10<sup>−3</sup>)</p></div>
-      <div class="column is-3"><p class="kn">+0.16°…+0.38°</p><p class="kl">bias vs Whitney<br>(CCC 0.77-0.86)</p></div>
+      <div class="column is-3"><p class="kn">169&nbsp;µm</p><p class="kl">stability threshold<br>(c* = 8.4×10<sup>−3</sup>)</p></div>
+      <div class="column is-3"><p class="kn">−3.1°…+0.8°</p><p class="kl">difference vs Whitney,<br>by friction and clearance</p></div>
       <div class="column is-3"><p class="kn">0.88 <span class="kvs">vs 0.61</span></p><p class="kl">precision, agent (Haiku, no theory tool)<br>vs rule monitor</p></div>
       <div class="column is-3"><p class="kn">0.83-0.88</p><p class="kl">recall, agent + monitor<br>(monitor alone 0.80)</p></div>
     </div>
@@ -219,7 +219,7 @@
       and axial stiffness and an explicit compliance centre <i>L</i><sub>g</sub>, the quantities Whitney's model is written in.
       Defaults: k<sub>lat</sub>&nbsp;=&nbsp;10<sup>4</sup>&nbsp;N/m, k<sub>ax</sub>&nbsp;=&nbsp;2·10<sup>4</sup>&nbsp;N/m, k<sub>rot</sub>&nbsp;=&nbsp;5&nbsp;N·m/rad,
       compliance centre 30&nbsp;mm above the tip, descent at 20&nbsp;mm/s, stop at 30&nbsp;N. Contact penetration stays near 1&nbsp;µm
-      (below 3.2&nbsp;µm in all 36,600 Panda runs of the outcome map), an order of magnitude below the smallest ISO clearance in the study.
+      (below 3.2&nbsp;µm in all 42,300 Panda runs of the outcome map), an order of magnitude below the smallest ISO clearance in the study.
     </p>
     <div class="columns is-vcentered">
       <div class="column is-7">
@@ -273,7 +273,7 @@
           <tr><td>H9/d9</td><td>0, +52 / −65, −117</td><td>65-169</td><td>3.2-8.4</td><td>in scope, below c*</td></tr>
           <tr><td>H11/d11</td><td>0, +130 / −65, −195</td><td>65-325</td><td>3.2-16.0</td><td>in scope, lower part below c*</td></tr>
           <tr><td>H11/c11</td><td>0, +130 / −110, −240</td><td>110-370</td><td>5.5-18.2</td><td>in scope, lower part below c*</td></tr>
-          <tr><td>H8/e8</td><td>0, +33 / −40, −73</td><td>40-106</td><td>2.0-5.3</td><td>excluded (below the credible domain)</td></tr>
+          <tr><td>H8/e8</td><td>0, +33 / −40, −73</td><td>40-106</td><td>2.0-5.3</td><td>excluded (below c*)</td></tr>
         </tbody>
       </table>
     </div>
@@ -287,27 +287,29 @@
   <div class="container section-narrow">
     <h2 class="title is-2">RQ1: When Can the Simulation Be Trusted?</h2>
     <p class="lead">
-      The tilt limit θ* (largest successful initial tilt) is insensitive to the contact parameters (solref, solimp, time step)
+      The tilt limit θ* (largest successful initial tilt) is stable under perturbations of the contact parameters (solref, solimp, time step)
       from <strong>169&nbsp;µm</strong> (c*&nbsp;=&nbsp;8.4&nbsp;×&nbsp;10<sup>−3</sup>; 6,506 runs, 1,008 boundaries), under a criterion
-      fixed before the runs. Above it the simulated boundary agrees with Whitney's (1982) quasi-static theory, which predicts
+      fixed before the runs. Stability is not agreement with theory. We compare the boundary separately with Whitney's (1982) quasi-static theory, which predicts
       chamfer crossing, one-point and two-point contact, then <span class="outcome outcome-jam">jam</span> (axial force outside the
       jamming parallelogram) or <span class="outcome outcome-wedge">wedge</span> (two-point contact closer than μD to the mouth).
     </p>
     <div class="table-container">
       <table class="table is-bordered is-striped is-hoverable">
         <thead>
-          <tr><th>μ</th><th>Geometry set, n = 250</th><th>Compliance set, n = 380</th><th>Dense map, n = 99</th></tr>
+          <tr><th>μ</th><th>Geometry set, n = 250</th><th>Compliance set, n = 380</th><th>Dense map, n = 117</th></tr>
         </thead>
         <tbody>
-          <tr><td>all</td><td>+0.16 (+0.08, +0.24); 0.768</td><td>+0.23 (+0.18, +0.28); 0.864</td><td>+0.38 (+0.32, +0.44); 0.779</td></tr>
-          <tr><td>0.1</td><td>−0.69; 0.61</td><td>−0.37; 0.83</td><td>−0.02; 0.90</td></tr>
+          <tr><td>all</td><td>+0.16 (+0.08, +0.24); 0.768</td><td>+0.23 (+0.18, +0.28); 0.864</td><td>+0.03 (−0.13, +0.19); 0.814</td></tr>
+          <tr><td>0.1</td><td>−0.69; 0.61</td><td>−0.37; 0.83</td><td>−0.85; 0.74</td></tr>
           <tr><td>0.3</td><td>+0.31; 0.91</td><td>+0.27; 0.93</td><td>+0.40; 0.86</td></tr>
           <tr><td>0.6</td><td>+0.64; 0.55</td><td>+0.57; 0.70</td><td>+0.58; 0.60</td></tr>
         </tbody>
       </table>
     </div>
     <p class="note">Agreement of the simulated tilt limit with Whitney's model at F = 30 N: bias in degrees (95% CI); Lin's CCC.
-      The bias grows with friction, but within one friction level the simulated boundary follows Whitney's curve (Pearson r ≥ 0.99).
+      The pooled bias averages opposite errors. Within one friction level the simulated boundary rises with clearance like Whitney's
+      (Pearson r ≥ 0.99), but the difference is not constant: at μ = 0.1 it goes from +0.24° at 20 µm to −3.13° at 400 µm. From 169 µm the map bias is
+      −2.28° at μ = 0.1, +0.27° at μ = 0.3 and +0.80° at μ = 0.6. The map is swept to 6° at μ = 0.1 and to 3° otherwise, which excludes 343, 370 and 400 µm at μ = 0.3.
       The force limit is a first-order parameter: bias −0.36°, +0.16°, +0.73°, +1.18° at 20, 30, 45, 60 N.</p>
 
     <h3 class="clip-title mt-5">Jam: MuJoCo vs Whitney, same parameters</h3>
@@ -535,13 +537,14 @@
           <tr><td>Recall ↑</td><td><strong>0.80</strong> <span class="pm">[0.73, 0.87]</span></td><td>0.61 <span class="pm">[0.49, 0.71]</span></td><td>0.61 <span class="pm">[0.52, 0.69]</span></td><td>0.66 <span class="pm">[0.57, 0.73]</span></td></tr>
           <tr><td>Correct diagnosis ↑</td><td><strong>0.63</strong> <span class="pm">[0.55, 0.70]</span></td><td>0.36 <span class="pm">[0.29, 0.43]</span></td><td>0.53 <span class="pm">[0.45, 0.61]</span></td><td>0.60 <span class="pm">[0.50, 0.69]</span></td></tr>
           <tr><td>False alarms / 100 sims, defect campaigns ↓</td><td>2.00 <span class="pm">[1.46, 2.58]</span></td><td>4.76 <span class="pm">[3.54, 6.21]</span></td><td>1.21 <span class="pm">[0.83, 1.67]</span></td><td><strong>0.28</strong> <span class="pm">[0.17, 0.39]</span></td></tr>
-          <tr><td>False alarms / 100 sims, clean campaigns ↓</td><td>2.13 <span class="pm">[1.75, 2.50]</span></td><td>5.42 <span class="pm">[4.58, 6.92]</span></td><td>1.96 <span class="pm">[0.54, 3.67]</span></td><td><strong>0.54</strong> <span class="pm">[0.08, 1.00]</span></td></tr>
+          <tr><td>False alarms / 100 sims, clean campaigns ↓</td><td>2.25 <span class="pm">(1.50-2.50)</span></td><td>4.75 <span class="pm">(4.50-7.67)</span></td><td>1.67 <span class="pm">(0.00-4.50)</span></td><td><strong>0.50</strong> <span class="pm">(0.00-1.17)</span></td></tr>
           <tr><td>Consistency over 3 runs ↑</td><td>n/a</td><td>47%</td><td>78%</td><td><strong>88%</strong></td></tr>
           <tr class="ours"><td>Recall, monitor OR agent majority ↑</td><td>0.80</td><td><strong>0.88</strong></td><td>0.85</td><td>0.83</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Pooled over the 16 sealed campaigns × 3 runs, 95% cluster bootstrap CI over campaigns (10,000 resamples).
+    <p class="note">Pooled over the 16 sealed campaigns × 3 runs, 95% cluster bootstrap CI over campaigns (10,000 resamples);
+      clean campaigns: median (min-max) of the four. Two extra qwen runs per campaign confirm its result (five runs: precision 0.29, recall 0.59).
       Only warning and critical notifications count; a detection names an affected run within 16 runs of the episode's end.</p>
 
     <div class="columns mt-4">
