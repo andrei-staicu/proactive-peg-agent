@@ -53,6 +53,22 @@ Wilson 95% intervals (independence assumed, secondary) are in `out/rq2_headline.
 latency, false alarm types), `fig_rq2_agent_vs_monitor.{png,pdf}`,
 `fig_rq2_per_type_unanimity.{png,pdf}`.
 
+## Clean campaigns: median and range (used in Table 4 and Fig. 4)
+
+The registry rule for fewer than 5 units is median + min-max, no CI. The test set has 4 clean campaigns, so the
+paper reports false alarms per 100 simulations on them as the median (min-max) over campaigns, agent runs averaged
+per campaign (from `rq2_per_campaign.csv`). The bootstrap CIs
+for clean campaigns in the tables of this file are kept for reference only.
+
+| Rule monitor | qwen | Haiku | Haiku, no whitney_check | Haiku, margin tool |
+|---|---|---|---|---|
+| 2.25 (1.50-2.50) | 4.75 (4.50-7.67) | 1.67 (0.00-4.50) | 0.50 (0.00-1.17) | 0.08 (0.00-0.83) |
+
+Paired per campaign, no whitney_check minus monitor: -0.67, -2.50, -2.33, -0.83 (median -1.58, lower in 4 of 4);
+qwen minus monitor: +3.33, +2.17, +2.00, +5.67 (median +2.75, higher in 4 of 4).
+
+Of the 3,200 test simulations 1,119 (35 %) have a clearance below c* = 169 um.
+
 ## Robustness check: qwen runs 3-4 (registry block RQ2-extra-repeats)
 
 Two more agent runs (seeds 3, 4) on the same 16 sealed campaigns with the frozen agent (same model digest
@@ -249,3 +265,40 @@ false alarms +1.67 (defect) and +2.00 (clean) per 100 sims, CIs exclude 0. Agent
 type: friction_mismatch 25, physics_inconsistency 31, excessive_penetration 7, other 1. Tool calls:
 friction_check 201 (6-21 per run). Reading: the evidence lets the agent see friction defects, but the
 per-run force signal is weak, so it trades precision for recall.
+
+## whitney_check with a margin (block RQ2-whitney-margin, post hoc, exploratory)
+
+Decided after all other RQ2 results were known; read-out fixed in the registry before
+the run. The RQ2-swap agent (Haiku, all tools) with one change: `whitney_check` also returns
+`far_from_boundary`, with the monitor's threshold (tilt/tilt_crit below 0.4 or above 2.5), and says that
+disagreement inside that band is not evidence. Same oracle, inputs and prompt hash. 16 sealed campaigns x 3
+runs, 4 workers; 48/48 complete, 0 backend errors, 1.92 USD, median 3.0 min per run.
+
+```
+python paper/rq2_analysis/analyze_rq2.py --runs runs_rq2_haiku_margin --out paper/rq2_analysis/out_haiku_margin
+python paper/rq2_analysis/compare_models.py --a paper/rq2_analysis/out_haiku --b paper/rq2_analysis/out_haiku_margin \
+    --out paper/rq2_analysis/out_haiku_margin_compare --label-a "Haiku 5.5, full tools" \
+    --label-b "Haiku 5.5, whitney_check with margin" --fig-name fig_rq2_whitney_margin
+python paper/rq2_analysis/compare_models.py --a paper/rq2_analysis/out_ablation --b paper/rq2_analysis/out_haiku_margin \
+    --out paper/rq2_analysis/out_haiku_margin_ablation_compare --label-a "Haiku 5.5, no whitney_check" \
+    --label-b "Haiku 5.5, whitney_check with margin" --fig-name fig_rq2_whitney_margin_ablation
+```
+
+| Metric | Original tool | No tool | Tool with margin | Margin - original | Margin - no tool | Margin - monitor |
+|---|---|---|---|---|---|---|
+| Precision (defect) | 0.62 | 0.88 | 0.92 [0.85, 0.98] | +0.30 [+0.19, +0.40] | +0.04 [-0.01, +0.09] | +0.33 [+0.24, +0.41] |
+| Recall (defect) | 0.61 | 0.66 | 0.59 [0.54, 0.65] | -0.01 [-0.07, +0.04] | -0.06 [-0.12, 0.00] | -0.21 [-0.29, -0.13] |
+| Correct diagnosis, of detected | 0.53 | 0.60 | 0.55 [0.46, 0.64] | +0.02 [-0.03, +0.08] | -0.05 [-0.09, -0.01] | -0.07 [-0.13, -0.01] |
+| False alarms /100 sims, defect | 1.21 | 0.28 | 0.17 [0.04, 0.32] | -1.04 [-1.51, -0.64] | -0.11 [-0.22, +0.01] | -1.83 [-2.42, -1.29] |
+| False alarms /100 sims, clean | 1.96 | 0.54 | 0.25 [0.00, 0.63] | -1.71 [-3.00, -0.50] | -0.29 [-0.67, +0.04] | -1.88 [-2.42, -1.33] |
+
+- The margin removes the noise that the original tool caused: Whitney-type false alarms 102 to 6, all false
+  alarms 134 to 18. The agent still calls the tool as often (4,875 vs 5,033 calls; 61% of the answers fall
+  inside the unreliable band), so it uses the tool better instead of ignoring it.
+- It is not clearly better than having no tool: precision and false alarms per campaign type have CIs that
+  include 0 (false alarms over all campaigns -0.16 [-0.29, -0.03]), recall is lower at the edge of its CI,
+  diagnosis is lower. Subtle label flips 16/21 (no tool 20/21), subtle penetration 17/33 (21/33).
+- Recall does not move and stays below the monitor. Friction 0/39. Monitor OR agent majority: 49 of 60
+  episodes (no tool 50, original tool 51, monitor alone 48). Unanimity 78%.
+- Precision without duplicates: 0.90 (107/119).
+- Limit: the flag and the sentence that explains it were added together, so their effects are not separated.

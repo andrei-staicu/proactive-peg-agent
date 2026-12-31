@@ -13,7 +13,7 @@ the DOI resolves once the record is published). Script names below refer to that
 | Section 5.1 text | stability threshold 169 µm, spread below it, force-limit curve, compliance effects | `rq1/spread_below_threshold.csv`, `rq1/force_limit_sweep.csv`, `rq1/compliance_effects.csv`, `rq1/threshold_full.md`, `rq1/rq1_summary.md` | `sensitivity.py`, `tools/rq1_summary.py` |
 | Fig. 3 | MuJoCo success map with the Whitney boundary | `rq1/map_boundaries.csv` | `sensitivity.py --preset map --analyze` |
 | Table 4, Fig. 4 | RQ2: rule monitor vs qwen3.5:9b vs Claude Haiku 5.5 vs Haiku without `whitney_check` | `rq2/out/`, `rq2/out_haiku/`, `rq2/out_ablation/`, `rq2/out_compare/`, `rq2/out_ablation_compare/` | `analyze_rq2.py`, `compare_models.py`, `make_figures.py` |
-| Section 5.2 text | Muse Spark, `friction_check`, extra qwen repeats | `rq2/out_muse*/`, `rq2/out_friction*/`, `rq2/out_ablation_s0/`, `rq2/out_qwen_extra/`, `rq2/out_qwen_pool5/` | `analyze_rq2.py`, `compare_models.py` |
+| Section 5.2 text | Muse Spark, `whitney_check` with a margin, `friction_check`, extra qwen repeats | `rq2/out_muse*/`, `rq2/out_haiku_margin*/`, `rq2/out_friction*/`, `rq2/out_ablation_s0/`, `rq2/out_qwen_extra/`, `rq2/out_qwen_pool5/` | `analyze_rq2.py`, `compare_models.py` |
 | Table 5 | Cost and tokens per agent run | `costs/cost_table.csv`, `costs/cost_table.md` | `cost_table.py` |
 | Table 6 | RQ3: simulations to reach 1 % boundary error | `rq3/rq3_table.csv`, `rq3/rq3_table.json`, `rq3/rq3_table.md`, `rq3/data/*_summary.json` | `analyze_rq3.py` |
 | Fig. 5 | Where each search strategy samples, µ = 0.3 | `rq3/data/rq3_mu0.3_curves.csv` | `tools/render_rq3_search.py` |
